@@ -39,7 +39,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 </style>
 <header class="top"><div class="wrap topin">
 <a class="logo" href="#home"><i>Mt</i><span>Chem midterm</span></a>
-<nav class="nav" id="nav"><a href="#home">Home</a><a href="#learn">Learn</a><a href="#cheat">Cheat sheet</a><a href="#cards">Flashcards</a><a href="#quiz">Practice test</a><a href="#write">Write it out</a><a href="#match">Match game</a><a href="#videos">Videos</a></nav>
+<nav class="nav" id="nav"><a href="#home">Home</a><a href="#learn">Learn</a><a href="#cheat">Cheat sheet</a><a href="#cards">Flashcards</a><a href="#quiz">Practice test</a><a href="#write">Write it out</a><a href="#match">Match game</a><a href="#videos">Videos</a><a href="#models">3D models</a></nav>
 </div></header>
 
 <style>
@@ -627,6 +627,40 @@ details.missed summary{cursor:pointer;font-weight:600;min-height:44px;display:fl
 <p class="muted" style="margin-top:-6px">Short lessons from real chemistry teachers and channels. Each opens on YouTube in a new tab.</p>
 <div id="vidall"></div>
 </section>
+<style>
+.m3links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}.m3links b{margin-right:4px}
+.m3wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.m3stage{position:relative;height:min(70vh,580px);min-height:340px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 30%,var(--card),var(--soft));overflow:hidden}
+#m3c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}#m3c:active{cursor:grabbing}#m3c:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+.m3hud{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.m3hud button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);font:700 18px/1 inherit;cursor:pointer;backdrop-filter:blur(6px)}
+.m3hud button:hover{border-color:var(--acc)}
+.m3hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none;background:color-mix(in srgb,var(--card) 80%,transparent);padding:3px 10px;border-radius:99px}
+.m3panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;max-height:min(70vh,580px);overflow:auto}
+.m3panel h3{margin:0 0 10px;font-size:20px}.m3panel h3 .muted{font-size:15px;font-weight:600}
+.m3dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:15px}.m3dl dt{color:var(--mute)}.m3dl dd{margin:0;font-weight:600}
+.m3n{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.m3tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:14px}.m3tag.p{background:var(--badbg);color:var(--bad)}.m3tag.n{background:var(--okbg);color:var(--ok)}
+.m3tg{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px}
+.m3t{display:flex;align-items:center;gap:8px;font-size:15px;min-height:36px;cursor:pointer}.m3t input{width:18px;height:18px;accent-color:var(--acc)}
+.m3sel{background:var(--soft);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:15px;margin:4px 0 10px}
+.m3parts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.m3parts small{color:var(--mute);width:100%}.m3parts .chip{min-height:34px;font-size:13px;padding:0 10px}
+.m3lewis{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--mute);font-size:14px}.m3lewis svg{width:70px;height:70px;background:var(--soft);border-radius:12px}.m3lewis text{font:800 22px "Hanken Grotesk",system-ui;fill:var(--ink)}.m3lewis circle{fill:var(--acc)}
+.m3row{margin-bottom:8px}.m3sl{display:flex;align-items:center;gap:10px;font-weight:600}.m3sl .sel{flex:1}
+.m3eq{font-size:19px;font-weight:700;margin:0 0 10px}
+.m3play{display:flex;gap:10px;align-items:center;margin-bottom:8px}.m3play input{flex:1;accent-color:var(--acc)}
+.m3cnt{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:10px}.m3cnt th,.m3cnt td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+#m3list{margin-top:-8px}
+@media(max-width:860px){.m3wrap{grid-template-columns:1fr}.m3stage{height:58vh;min-height:320px}.m3panel{max-height:none}}
+</style>
+<section class="view" id="v-models">
+<h2 class="sec">3D models</h2>
+<p class="muted" style="margin-top:-6px">Drag to spin, pinch or scroll to zoom, and tap any atom, bond or lone pair to have it explained. Every number uses your teacher’s values.</p>
+<div class="filters" id="m3g"></div><div class="filters" id="m3list"></div>
+<div class="m3wrap"><div class="m3stage" id="m3stage"><canvas id="m3c" tabindex="0" aria-label="3D model. Drag or use arrow keys to rotate; plus and minus to zoom."></canvas>
+<div class="m3hud"><button id="m3out" aria-label="Zoom out">−</button><button id="m3in" aria-label="Zoom in">+</button><button id="m3reset" aria-label="Reset view">⟲</button></div><div class="m3hint">Drag to spin · tap to explain</div></div>
+<aside class="m3panel" id="m3p"></aside></div>
+</section>
 <section class="view" id="v-match">
 <h2 class="sec">Match game</h2>
 <p class="muted" style="margin-top:-6px">Tap a term, then tap its meaning. Six pairs per round. Good if you learn by doing.</p>
@@ -966,8 +1000,8 @@ function drawHome(){
  $('#stats').innerHTML=[[Object.values(P.notes).filter(Boolean).length+' / '+UN.length,'units reviewed'],[qa?Math.round(qr/qa*100)+'%':'—','practice test score ('+qa+' of '+MC.length+' done)'],[fg+' / '+FC.length,'flashcards mastered'],[sg+' / '+SA.length,'written answers right']].map(s=>'<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'';
 }
 $('#tiles').onclick=e=>{const b=e.target.closest('.el');if(b){L.i=UN.findIndex(u=>u.id===b.dataset.u);location.hash='learn';drawLearn()}};
-const IC={play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',read:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-4a2 2 0 0 0-2 2"/>',eye:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',cards:'<rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',hand:'<path d="M8 12V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0 0a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l1 1"/>',ear:'<path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 9a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 1 1 4 0"/>'};
-const STY=[['read','I like to read it','Notes for each unit, with memory tricks.','learn','Open Learn'],['eye','I’m visual','Color-coded one-page cheat sheet with every formula and table.','cheat','Open cheat sheet'],['cards','I memorize','Flashcards that track what you know and what you don’t.','cards','Open flashcards'],['check','Test me','One question at a time, instant feedback, retry what you missed.','quiz','Start practice test'],['pen','I learn by writing','Show-your-work problems like the real exam. Solve, reveal, self-grade.','write','Write it out'],['hand','I learn by doing','A quick matching game. Six pairs a round.','match','Play match'],['play','I learn from videos','Short lessons from real chemistry teachers for every unit.','videos','Watch videos']];
+const IC={cube:'<path d="M12 3 3 7.5v9L12 21l9-4.5v-9z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/>',play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',read:'<path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-4a2 2 0 0 0-2 2"/>',eye:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/>',cards:'<rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',hand:'<path d="M8 12V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m0 0a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l1 1"/>',ear:'<path d="M6 9a6 6 0 1 1 12 0c0 4-4 5-4 9a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 1 1 4 0"/>'};
+const STY=[['read','I like to read it','Notes for each unit, with memory tricks.','learn','Open Learn'],['eye','I’m visual','Color-coded one-page cheat sheet with every formula and table.','cheat','Open cheat sheet'],['cards','I memorize','Flashcards that track what you know and what you don’t.','cards','Open flashcards'],['check','Test me','One question at a time, instant feedback, retry what you missed.','quiz','Start practice test'],['pen','I learn by writing','Show-your-work problems like the real exam. Solve, reveal, self-grade.','write','Write it out'],['hand','I learn by doing','A quick matching game. Six pairs a round.','match','Play match'],['play','I learn from videos','Short lessons from real chemistry teachers for every unit.','videos','Watch videos'],['cube','I need to see it in 3D','Spin molecules, orbitals, atoms, a salt crystal and reactions. Tap any part to have it explained.','models','Open 3D models']];
 if(canSpeak)STY.push(['ear','I learn by listening','Notes and flashcards have a "Read aloud" button.','learn','Listen to notes']);
 $('#styles').innerHTML=STY.map(s=>'<a class="sty" href="#'+s[3]+'"><div class="ico"><svg viewBox="0 0 24 24">'+IC[s[0]]+'</svg></div><b>'+s[1]+'</b><span>'+s[2]+'</span><em>'+s[4]+' →</em></a>').join('');
 
@@ -978,11 +1012,12 @@ function drawLearn(){const u=UN[L.i];
  $('#side').innerHTML=UN.map((x,i)=>'<button class="'+(i===L.i?'on':'')+'" data-i="'+i+'"><i style="background:var('+x.c+')">'+x.s+'</i>'+x.n+(P.notes[x.id]?'<span class="ck">✓</span>':'')+'</button>').join('');
  $('#unitsel').value=L.i;
  const src=document.getElementById(u.id);
- const ext=document.getElementById(u.id+'x'),tch=document.getElementById(u.id+'t');$('#note').innerHTML='<div class="know"><b>What you need to know</b><ul>'+KNOW[u.id].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<div class="tests"><b>What your teacher\u2019s chapter tests covered</b>'+(TEST[u.id]||[]).map(t=>'<p><span class="tchip">'+t[0]+'</span> '+t[1]+'</p>').join('')+'</div>'+'<div class="card" style="border-top:6px solid var('+u.c+')">'+(tch?'<div class="fromclass">'+tch.innerHTML+'</div>':'')+src.innerHTML+(ext?'<h3 class="xh">More background</h3>'+ext.innerHTML:'')+'<div class="trick"><b>Memory tricks</b><ul>'+u.t.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<h3>Watch a teacher explain it</h3><div class="vids">'+vidCards(u.id)+'</div></div>';
+ const ext=document.getElementById(u.id+'x'),tch=document.getElementById(u.id+'t');$('#note').innerHTML='<div class="know"><b>What you need to know</b><ul>'+KNOW[u.id].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<div class="tests"><b>What your teacher\u2019s chapter tests covered</b>'+(TEST[u.id]||[]).map(t=>'<p><span class="tchip">'+t[0]+'</span> '+t[1]+'</p>').join('')+'</div>'+(M3L[u.id]?'<div class="m3links"><b>See it in 3D</b>'+M3L[u.id].map(x=>'<button class="chip" data-m3g="'+x[0]+'" data-m3m="'+x[1]+'">'+x[2]+' →</button>').join('')+'</div>':'')+'<div class="card" style="border-top:6px solid var('+u.c+')">'+(tch?'<div class="fromclass">'+tch.innerHTML+'</div>':'')+src.innerHTML+(ext?'<h3 class="xh">More background</h3>'+ext.innerHTML:'')+'<div class="trick"><b>Memory tricks</b><ul>'+u.t.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<h3>Watch a teacher explain it</h3><div class="vids">'+vidCards(u.id)+'</div></div>';
  $('#reviewed').checked=!!P.notes[u.id];
  $('#lprev').disabled=L.i===0;$('#lnext').disabled=L.i===UN.length-1;
  $('#lquiz').href='#quiz';$('#lquiz').onclick=()=>{Q.u=u.id;Q.mode='random';Q.size='all';$('#qmode').value='random';$('#qsize').value='all';startQuiz()};
 }
+$('#note').addEventListener('click',e=>{const b=e.target.closest('[data-m3g]');if(b)openModels(b.dataset.m3g,b.dataset.m3m||undefined)});
 $('#side').onclick=e=>{const b=e.target.closest('button');if(b){L.i=+b.dataset.i;drawLearn();scrollTo(0,0)}};
 $('#unitsel').onchange=e=>{L.i=+e.target.value;drawLearn()};
 $('#lprev').onclick=()=>{if(L.i>0){L.i--;drawLearn();scrollTo(0,0)}};
@@ -1109,13 +1144,363 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
  if(v==='cards'){if(e.key===' '){e.preventDefault();fflip()}if(e.key==='ArrowRight')fmove(1);if(e.key==='ArrowLeft')fmove(-1)}
  if(v==='quiz'&&$('#qnext')){if(/^[1-4]$/.test(e.key))answer(+e.key-1);if(e.key==='Enter'&&e.target.tagName!=='BUTTON')$('#qnext').click()}});
 
+/* 3D links in Learn */
+const M3L={c3:[['atom','','Build any atom 1–20']],c5:[['orb','2p','Orbital shapes (s, p, d)'],['atom','','Atom builder: shells and configurations']],c7:[['xtal','','NaCl crystal lattice'],['bonds','','σ and π bonds']],c7b:[['shapes','','Every VSEPR shape'],['polar','','Polarity with δ+ and δ−']],c8:[['rxn','','Watch reactions balance']]};
 /* ROUTER */
-const VIEWS=['home','learn','cheat','cards','quiz','write','match','videos'];
+const VIEWS=['home','learn','cheat','cards','quiz','write','match','videos','models'];
 function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
  try{speechSynthesis.cancel();$('#speak').textContent='Read aloud'}catch(e){}
  if(v==='home')drawHome();if(v==='learn')drawLearn();if(v==='write')drawWrite();if(v==='cards'&&!F.list.length)buildFC()}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+/* 3D MODELS */
+(function(){
+const cv=$('#m3c'),stage=$('#m3stage'),ctx=cv.getContext('2d');
+const V=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]};
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sc=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(a[0],a[1],a[2]);
+const D2=Math.PI/180;
+/* ---------- elements ---------- */
+const EL={H:['Hydrogen','#f1f3f8',.26,2.20,1,'1'],C:['Carbon','#5d6779',.38,2.55,4,'14'],N:['Nitrogen','#4f7dff',.37,3.04,5,'15'],O:['Oxygen','#ff4f5e',.36,3.44,6,'16'],F:['Fluorine','#93dd5e',.34,3.98,7,'17'],Cl:['Chlorine','#2fcf7d',.44,3.16,7,'17'],S:['Sulfur','#f4c43f',.45,2.58,6,'16'],P:['Phosphorus','#ff9a3d',.45,2.19,5,'15'],Br:['Bromine','#c4573c',.47,2.96,7,'17'],Xe:['Xenon','#3fc1e6',.5,2.60,8,'18']};
+const en=e=>EL[e][3];
+/* ---------- color helpers ---------- */
+const hx=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+const mix=(c,t,k)=>c.map((v,i)=>Math.round(v+(t[i]-v)*k));
+const rgb=(a,al)=>al==null?'rgb('+a+')':'rgba('+a+','+al+')';
+const lum=c=>{const a=hx(c);return(.299*a[0]+.587*a[1]+.114*a[2])/255};
+/* ---------- sprite cache ---------- */
+const SP=new Map();
+function sprite(col,r,glass){r=Math.max(2,Math.round(r));const k=col+r+(glass?'g':'');let s=SP.get(k);if(s)return s;
+ if(SP.size>600)SP.clear();
+ s=document.createElement('canvas');s.width=s.height=2*r+2;const g=s.getContext('2d'),c=hx(col);
+ const gr=g.createRadialGradient(r+1-r*.35,r+1-r*.4,r*.05,r+1,r+1,r);
+ if(glass){gr.addColorStop(0,rgb(mix(c,[255,255,255],.5),.55));gr.addColorStop(.6,rgb(c,.28));gr.addColorStop(1,rgb(c,.06))}
+ else{gr.addColorStop(0,rgb(mix(c,[255,255,255],.8)));gr.addColorStop(.22,rgb(mix(c,[255,255,255],.25)));gr.addColorStop(.7,rgb(c));gr.addColorStop(1,rgb(mix(c,[0,0,0],.55)))}
+ g.fillStyle=gr;g.beginPath();g.arc(r+1,r+1,r,0,7);g.fill();SP.set(k,s);return s}
+/* ---------- camera ---------- */
+let R=[1,0,0,0,1,0,0,0,1],zoom=1,W=0,H=0,DPR=1,rad=3,S=1;
+function mul(A,B){const C=new Array(9);for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i*3+j]=A[i*3]*B[j]+A[i*3+1]*B[3+j]+A[i*3+2]*B[6+j];return C}
+function rotX(a){const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]}
+function rotY(a){const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]}
+function resetView(){R=mul(rotX(.32),rotY(-.55));zoom=1}
+function prj(p){const x=R[0]*p[0]+R[1]*p[1]+R[2]*p[2],y=R[3]*p[0]+R[4]*p[1]+R[5]*p[2],z=R[6]*p[0]+R[7]*p[1]+R[8]*p[2];
+ const D=rad*3.4,f=D/(D-z);return[W/2+x*S*f,H/2-y*S*f,z,f]}
+/* ---------- scene builders ---------- */
+let SC=[],PK=[];
+function clear(){SC=[];PK=[]}
+function ball(p,r,col,o){o=o||{};const q=prj(p);SC.push({z:q[2]+(o.dz||0),t:'s',q,r:r*S*q[3]*DPR,col,o})}
+function stick(a,b,ca,cb,ord,o,ra,rb){o=o||{};const u=V(...sub(b,a));if(ra)a=add(a,sc(u,ra*.8));if(rb)b=sub(b,sc(u,rb*.8));const A=prj(a),B=prj(b),m=sc(add(a,b),.5),M=prj(m);
+ SC.push({z:(A[2]+M[2])/2-.05,t:'b',A,B:M,col:ca,ord,w:.085*S*M[3]*DPR,o,ful:[A,B]});
+ SC.push({z:(B[2]+M[2])/2-.05,t:'b',A:M,B,col:cb,ord,w:.085*S*M[3]*DPR,o,ful:[A,B]})}
+function line(a,b,col,w,al,o){const A=prj(a),B=prj(b);SC.push({z:(A[2]+B[2])/2+((o&&o.dz)||0),t:'l',A,B,col,w:w*DPR,al})}
+function text(p,s,col,size,o){const q=prj(p);SC.push({z:1e3,t:'t',q,s,col,size:size*DPR,o:o||{}})}
+function poly(pts,col,w,al){const P=pts.map(prj);SC.push({z:-1e3+0,t:'p',P,col,w:w*DPR,al})}
+/* ---------- theme ---------- */
+let INK='#141a26',CARD='#fff',MUTE='#5b6475',ACC='#ff5d3b',DARK=false;
+const probe=document.createElement('i');probe.style.cssText='position:absolute;width:0;height:0;color:var(--mute)';stage.appendChild(probe);
+function theme(){const cs=getComputedStyle(document.body);INK=cs.color;MUTE=getComputedStyle(probe).color||MUTE;
+ const b=getComputedStyle($('#m3stage')).backgroundColor;const m=b.match(/\d+/g);DARK=m?(+m[0]+ +m[1]+ +m[2])<300:false;CARD=b}
+/* ---------- draw ---------- */
+function draw(){PK=[];ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ // floor shadow
+ const sh=ctx.createRadialGradient(W/2*DPR,(H*.86)*DPR,1,W/2*DPR,(H*.86)*DPR,W*.32*DPR);sh.addColorStop(0,DARK?'rgba(0,0,0,.35)':'rgba(20,26,38,.12)');sh.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.save();ctx.scale(1,.18);ctx.fillStyle=sh;ctx.fillRect(0,(H*.86-W*.32)*DPR/.18,cv.width,W*.64*DPR/.18);ctx.restore();
+ SC.sort((a,b)=>a.z-b.z);ctx.lineCap='round';
+ for(const it of SC){
+  if(it.t==='s'){const s=sprite(it.col,it.r,it.o.glass),x=it.q[0]*DPR,y=it.q[1]*DPR;ctx.globalAlpha=it.o.al==null?1:it.o.al;
+   if(it.o.hi){ctx.beginPath();ctx.arc(x,y,it.r+4*DPR,0,7);ctx.fillStyle=ACC;ctx.globalAlpha=.9;ctx.fill();ctx.globalAlpha=it.o.al==null?1:it.o.al}
+   ctx.drawImage(s,x-s.width/2,y-s.height/2);
+   if(it.o.lab&&it.r>7*DPR){ctx.globalAlpha=1;ctx.font='700 '+Math.max(10*DPR,Math.min(it.r*.8,22*DPR))+'px "Hanken Grotesk",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=lum(it.col)>.62?'#1c2333':'#fff';ctx.fillText(it.o.lab,x,y+1*DPR)}
+   ctx.globalAlpha=1;if(it.o.pk)PK.push({k:it.o.pk,x:it.q[0],y:it.q[1],r:it.r/DPR,z:it.q[2]})}
+  else if(it.t==='b'){bond(it);if(it.o.pk)PK.push({k:it.o.pk,seg:[it.ful[0],it.ful[1]],r:Math.max(7,it.w/DPR*1.4),z:it.z})}
+  else if(it.t==='l'){ctx.globalAlpha=it.al==null?1:it.al;ctx.strokeStyle=it.col;ctx.lineWidth=it.w;ctx.beginPath();ctx.moveTo(it.A[0]*DPR,it.A[1]*DPR);ctx.lineTo(it.B[0]*DPR,it.B[1]*DPR);ctx.stroke();ctx.globalAlpha=1}
+  else if(it.t==='pts')dots(it.a,cur&&cur._pc);
+  else if(it.t==='p'){ctx.globalAlpha=it.al;ctx.strokeStyle=it.col;ctx.lineWidth=it.w;ctx.beginPath();it.P.forEach((q,i)=>i?ctx.lineTo(q[0]*DPR,q[1]*DPR):ctx.moveTo(q[0]*DPR,q[1]*DPR));ctx.stroke();ctx.globalAlpha=1}
+ }
+ for(const it of SC)if(it.t==='arrow'){const x=it.q[0]*DPR,y=it.q[1]*DPR,s=9*DPR;ctx.save();ctx.translate(x,y);ctx.rotate(it.a);ctx.fillStyle=ACC;ctx.beginPath();ctx.moveTo(s*.6,0);ctx.lineTo(-s*.6,-s*.55);ctx.lineTo(-s*.6,s*.55);ctx.closePath();ctx.fill();ctx.restore()}
+ for(const it of SC)if(it.t==='t'){const o=it.o;ctx.globalAlpha=o.al==null?1:o.al;ctx.font=(o.w||700)+' '+it.size+'px "Hanken Grotesk",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  const x=it.q[0]*DPR+(o.dx||0)*DPR,y=it.q[1]*DPR+(o.dy||0)*DPR;
+  if(o.pill){const tw=ctx.measureText(it.s).width+12*DPR,th=it.size+8*DPR;ctx.fillStyle=o.pill;ctx.beginPath();ctx.roundRect(x-tw/2,y-th/2,tw,th,th/2);ctx.fill()}
+  ctx.fillStyle=it.col;ctx.fillText(it.s,x,y);ctx.globalAlpha=1}
+}
+function bond(it){const ax=it.A[0]*DPR,ay=it.A[1]*DPR,bx=it.B[0]*DPR,by=it.B[1]*DPR;let dx=bx-ax,dy=by-ay;const l=Math.hypot(dx,dy)||1;const nx=-dy/l,ny=dx/l;
+ const ord=it.ord||1,w=ord===1?it.w:ord===2?it.w*.72:it.w*.6,gap=ord===1?0:w*1.25;const offs=ord===1?[0]:ord===2?[-gap/2,gap/2]:[-gap,0,gap];
+ const c=hx(it.col),al=it.o.al==null?1:it.o.al;ctx.globalAlpha=al;
+ for(const o of offs){const x1=ax+nx*o,y1=ay+ny*o,x2=bx+nx*o,y2=by+ny*o;
+  ctx.strokeStyle=rgb(mix(c,[0,0,0],.5));ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const ox=-w*.1,oy=-w*.14;ctx.strokeStyle=rgb(mix(c,[255,255,255],.1));ctx.lineWidth=w*.62;ctx.beginPath();ctx.moveTo(x1+ox,y1+oy);ctx.lineTo(x2+ox,y2+oy);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=w*.16;ctx.beginPath();ctx.moveTo(x1-w*.2,y1-w*.24);ctx.lineTo(x2-w*.2,y2-w*.24);ctx.stroke()}
+ if(it.o.hi){ctx.strokeStyle=ACC;ctx.globalAlpha=.45;ctx.lineWidth=w*2.4;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke()}
+ ctx.globalAlpha=1}
+
+/* ---------- molecule data ---------- */
+function pyr(theta,n){const c=Math.sqrt((Math.cos(theta*D2)+.5)/1.5),s=Math.sqrt(1-c*c),out=[];for(let i=0;i<n;i++){const a=(90+i*120)*D2;out.push([s*Math.cos(a),-c,s*Math.sin(a)])}return out}
+function bent(theta){const h=theta/2*D2;return[[Math.sin(h),-Math.cos(h),0],[-Math.sin(h),-Math.cos(h),0]]}
+const EQ=a=>[Math.cos(a*D2),0,Math.sin(a*D2)];
+const TRI=[[0,1,0],[Math.cos(210*D2),Math.sin(210*D2),0],[Math.cos(330*D2),Math.sin(330*D2),0]];
+const TETRA=[[0,1,0]].concat(pyr(109.5,3));
+const bl=(a,b)=>1.25+(EL[a][2]+EL[b][2]-.7)*.8;
+function cen(c,outs,lps,ang,extra){const atoms=[[c,0,0,0]],bonds=[],lp=[];
+ outs.forEach(([e,d,o])=>{const L=bl(c,e);atoms.push([e,d[0]*L,d[1]*L,d[2]*L]);bonds.push([0,atoms.length-1,o||1])});
+ (lps||[]).forEach(d=>lp.push([0,d]));return Object.assign({atoms,bonds,lp,ang:ang||[]},extra||{})}
+const lpOuter={H:0,F:3,Cl:3,Br:3};
+const MOL={
+co2:['CO₂','Carbon dioxide',()=>cen('C',[['O',[1,0,0],2],['O',[-1,0,0],2]],[],[[1,2,'180°']]),{axe:'AX₂',dom:2,eg:'Linear',mg:'Linear',angle:'180°',polar:0,why:'No lone pairs on C and both outer atoms are O, so by your teacher’s rule it’s nonpolar. The two polar C=O bonds point opposite ways and cancel.'}],
+so3:['SO₃','Sulfur trioxide',()=>cen('S',[['O',TRI[0],2],['O',TRI[1]],['O',TRI[2]]],[],[[1,2,'120°']]),{axe:'AX₃',dom:3,eg:'Trigonal planar',mg:'Trigonal planar',angle:'120°',polar:0,why:'No lone pairs on S and all three outer atoms are O: nonpolar.',extra:'Your teacher’s 7-step method gives 24 e⁻ and one S=O double bond. The double bond can sit in any of the three spots, so SO₃ has resonance structures.'}],
+so2:['SO₂','Sulfur dioxide',()=>cen('S',[['O',bent(117)[0],2],['O',bent(117)[1]]],[[0,1,0]],[[1,2,'117°']]),{axe:'AX₂E',dom:3,eg:'Trigonal planar',mg:'Bent',angle:'117° (her chart)',polar:1,why:'S has a lone pair, so by your teacher’s rule it’s polar.'}],
+ch4:['CH₄','Methane',()=>cen('C',TETRA.map(d=>['H',d]),[],[[1,2,'109.5°']]),{axe:'AX₄',dom:4,eg:'Tetrahedral',mg:'Tetrahedral',angle:'109.5°',polar:0,why:'No lone pairs and all four outer atoms are H: nonpolar (her example).'}],
+nh3:['NH₃','Ammonia',()=>cen('N',pyr(107,3).map(d=>['H',d]),[[0,1,0]],[[1,2,'107°']]),{axe:'AX₃E',dom:4,eg:'Tetrahedral',mg:'Trigonal pyramidal',angle:'107°',polar:1,why:'N has a lone pair, so it’s polar (her example).'}],
+h2o:['H₂O','Water',()=>cen('O',bent(105).map(d=>['H',d]),[V(0,.6,.8),V(0,.6,-.8)],[[1,2,'105°']]),{axe:'AX₂E₂',dom:4,eg:'Tetrahedral',mg:'Bent',angle:'105° on her review (104.5° on her chart)',polar:1,why:'O has two lone pairs, so it’s polar.'}],
+pcl5:['PCl₅','Phosphorus pentachloride',()=>cen('P',[['Cl',[0,1,0]],['Cl',[0,-1,0]],['Cl',EQ(0)],['Cl',EQ(120)],['Cl',EQ(240)]],[],[[3,4,'120°'],[1,3,'90°']]),{axe:'AX₅',dom:5,eg:'Trigonal bipyramidal',mg:'Trigonal bipyramidal',angle:'90° and 120°',polar:0,why:'No lone pairs and all outer atoms are Cl: nonpolar.',extra:'Expanded octet: P has 10 electrons around it. The 2 up/down spots are axial and the 3 around the middle are equatorial.'}],
+sf4:['SF₄','Sulfur tetrafluoride',()=>cen('S',[['F',[0,1,0]],['F',[0,-1,0]],['F',EQ(120)],['F',EQ(240)]],[EQ(0)],[[3,4,'<120°'],[1,3,'<90°']]),{axe:'AX₄E',dom:5,eg:'Trigonal bipyramidal',mg:'See-saw',angle:'<90° and <120°',polar:1,why:'S has a lone pair, so it’s polar.',extra:'The lone pair takes an equatorial spot because there’s more room there.'}],
+clf3:['ClF₃','Chlorine trifluoride',()=>cen('Cl',[['F',[0,1,0]],['F',[0,-1,0]],['F',EQ(0)]],[EQ(120),EQ(240)],[[1,3,'<90°']]),{axe:'AX₃E₂',dom:5,eg:'Trigonal bipyramidal',mg:'T-shaped',angle:'<90°',polar:1,why:'Cl has lone pairs, so it’s polar.',extra:'Both lone pairs sit in equatorial spots. This shape (AX₃E₂) was on her Polarity Practice.'}],
+xef2:['XeF₂','Xenon difluoride',()=>cen('Xe',[['F',[0,1,0]],['F',[0,-1,0]]],[EQ(0),EQ(120),EQ(240)],[[1,2,'180°']]),{axe:'AX₂E₃',dom:5,eg:'Trigonal bipyramidal',mg:'Linear',angle:'180°',polar:0,why:'Careful: your teacher’s quick rule would say polar because Xe has lone pairs. But the three lone pairs are spread evenly around the middle and the two F atoms are straight across, so everything cancels and XeF₂ is actually nonpolar. Her rule is made for up to 4 domains.'}],
+sf6:['SF₆','Sulfur hexafluoride',()=>cen('S',[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].map(d=>['F',d]),[],[[1,3,'90°']]),{axe:'AX₆',dom:6,eg:'Octahedral',mg:'Octahedral',angle:'90°',polar:0,why:'No lone pairs and all outer atoms are F: nonpolar.',extra:'Expanded octet: S has 12 electrons around it.'}],
+brf5:['BrF₅','Bromine pentafluoride',()=>cen('Br',[[0,1,0],[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]].map(d=>['F',d]),[[0,-1,0]],[[1,2,'<90°']]),{axe:'AX₅E',dom:6,eg:'Octahedral',mg:'Square pyramidal',angle:'<90°',polar:1,why:'Br has a lone pair, so it’s polar.'}],
+xef4:['XeF₄','Xenon tetrafluoride',()=>cen('Xe',[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]].map(d=>['F',d]),[[0,1,0],[0,-1,0]],[[1,3,'90°']]),{axe:'AX₄E₂',dom:6,eg:'Octahedral',mg:'Square planar',angle:'90°',polar:0,why:'Careful: her quick rule would say polar because of the lone pairs. But the two lone pairs are straight across from each other and the four F atoms make a square, so it all cancels and XeF₄ is actually nonpolar.'}],
+hcl:['HCl','Hydrogen chloride',()=>{const m=cen('Cl',[['H',[1,0,0]]],[V(-.33,.94,0),V(-.33,-.47,.82),V(-.33,-.47,-.82)]);return m},{axe:'',dom:4,eg:'Tetrahedral (around Cl)',mg:'Linear (2 atoms)',angle:'—',polar:1,why:'ΔEN = 3.16 − 2.20 = 0.96, between 0.3 and 1.7, so the bond is polar covalent. With only one bond, the molecule is polar.'}],
+ccl4:['CCl₄','Carbon tetrachloride',()=>cen('C',TETRA.map(d=>['Cl',d]),[],[[1,2,'109.5°']]),{axe:'AX₄',dom:4,eg:'Tetrahedral',mg:'Tetrahedral',angle:'109.5°',polar:0,why:'Each C–Cl bond is polar (ΔEN 0.61), but there are no lone pairs and all four outer atoms are the same, so the bond dipoles cancel: nonpolar. Your teacher points this one out.'}],
+chcl3:['CHCl₃','Chloroform',()=>cen('C',[['H',TETRA[0]]].concat(TETRA.slice(1).map(d=>['Cl',d])),[],[[2,3,'109.5°']]),{axe:'AX₄',dom:4,eg:'Tetrahedral',mg:'Tetrahedral',angle:'about 109.5°',polar:1,why:'More than one kind of atom is bonded to C (H and Cl), so the pulls don’t cancel: polar. Her example.'}],
+ch3cl:['CH₃Cl','Chloromethane',()=>cen('C',[['Cl',TETRA[0]]].concat(TETRA.slice(1).map(d=>['H',d])),[],[[2,3,'109.5°']]),{axe:'AX₄',dom:4,eg:'Tetrahedral',mg:'Tetrahedral',angle:'about 109.5°',polar:1,why:'H and Cl are both bonded to C, so it’s polar (her example).'}]
+};
+/* diatomics + ethene for bonds */
+function diat(e,ord,L,nlp){const atoms=[[e,-L/2,0,0],[e,L/2,0,0]],lp=[];const ds=nlp===3?[V(-.33,.94,0),V(-.33,-.47,.82),V(-.33,-.47,-.82)]:nlp===2?[V(-.5,.75,.43),V(-.5,-.75,-.43)]:[[-1,0,0]];
+ ds.forEach(d=>{lp.push([0,d]);lp.push([1,[-d[0],d[1],-d[2]]])});return{atoms,bonds:[[0,1,ord]],lp,ang:[]}}
+Object.assign(MOL,{
+f2:['F₂','Fluorine: single bond',()=>diat('F',1,1.43*1.25,3),{bond:['single (1 σ)','1.43 × 10⁻¹⁰ m','159 kJ/mol'],why:'Each F shares 1 electron, so there’s 1 shared pair (a sigma bond). Each F keeps 3 lone pairs.'}],
+o2:['O₂','Oxygen: double bond',()=>diat('O',2,1.21*1.25,2),{bond:['double (1 σ + 1 π)','1.21 × 10⁻¹⁰ m','498 kJ/mol'],why:'Each O shares 2 electrons: 2 shared pairs. Each O keeps 2 lone pairs.'}],
+n2:['N₂','Nitrogen: triple bond',()=>diat('N',3,1.10*1.25,1),{bond:['triple (1 σ + 2 π)','1.10 × 10⁻¹⁰ m','945 kJ/mol'],why:'Each N shares 3 electrons: 3 shared pairs, the shortest and strongest of the three. Each N keeps 1 lone pair.'}],
+c2h4:['C₂H₄','Ethene: σ and π bonds',()=>{const a=[['C',-.67,0,0],['C',.67,0,0],['H',-1.25,.95,0],['H',-1.25,-.95,0],['H',1.25,.95,0],['H',1.25,-.95,0]];return{atoms:a,bonds:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]],lp:[],ang:[],pi:1}},{why:'Each C makes 3 sigma bonds in a flat triangle (about 120°). The leftover p orbitals on the two carbons overlap above and below the C–C line: that side-by-side overlap is the π bond. Single = σ, double = σ + π, triple = σ + 2π.'}]});
+const GROUPS=[['shapes','Molecule shapes',['co2','so3','so2','ch4','nh3','h2o','pcl5','sf4','clf3','xef2','sf6','brf5','xef4']],['polar','Polarity',['hcl','co2','ccl4','chcl3','ch3cl','nh3','h2o']],['bonds','Bonds: σ and π',['f2','o2','n2','c2h4']],['orb','Orbitals',['1s','2s','2px','2py','2pz','2p','3dxy','3dxz','3dyz','3dx2','3dz2']],['atom','Atom builder',['atom']],['xtal','Ionic crystal',['nacl']],['rxn','Reactions',['r1','r2','r3','r4']]];
+
+/* ---------- state ---------- */
+const ST={g:'shapes',m:'ch4',sel:null,opt:{lp:1,ang:1,lab:1,pol:0,spin:!matchMedia('(prefers-reduced-motion: reduce)').matches,pi:1,ax:1,apart:0},Z:11,ion:0,rt:0,play:0};
+let cur=null;
+/* ---------- molecule model ---------- */
+function molModel(id){const d=MOL[id],m=d[2](),meta=d[3];m.atoms=m.atoms.map(a=>({e:a[0],p:[a[1],a[2],a[3]]}));
+ let r=0;m.atoms.forEach(a=>r=Math.max(r,len(a.p)+EL[a.e][2]));m.lp.forEach(l=>r=Math.max(r,len(m.atoms[l[0]].p)+1.05));rad=Math.max(r,1.6);
+ const lpCount=i=>m.lp.filter(l=>l[0]===i).length;
+ const cent=m.bonds.length>1&&!m.pi&&!meta.bond;
+ return{
+ render(t){const A=m.atoms,o=ST.opt,sel=ST.sel;
+  A.forEach((a,i)=>ball(a.p,EL[a.e][2],EL[a.e][1],{lab:o.lab?a.e:'',pk:'a'+i,hi:sel==='a'+i}));
+  m.bonds.forEach(([i,j,ord],k)=>stick(A[i].p,A[j].p,EL[A[i].e][1],EL[A[j].e][1],ord,{pk:'b'+k,hi:sel==='b'+k},EL[A[i].e][2],EL[A[j].e][2]));
+  if(o.lp)m.lp.forEach(([i,d],k)=>{const c=A[i].p,hi=sel==='l'+k;[[.42,.2],[.66,.26],[.88,.3]].forEach(([s,r],n)=>ball(add(c,sc(d,s+EL[A[i].e][2]*.6)),r,hi?'#ff8a6e':'#a78bfa',{glass:1,pk:n===2?'l'+k:null}));
+   const tip=add(c,sc(d,.95+EL[A[i].e][2]*.6)),pp=Math.abs(d[1])>.9?[1,0,0]:[0,1,0],cr=V(d[1]*pp[2]-d[2]*pp[1],d[2]*pp[0]-d[0]*pp[2],d[0]*pp[1]-d[1]*pp[0]);
+   ball(add(tip,sc(cr,.09)),.055,'#6d4bd8',{dz:.3});ball(add(tip,sc(cr,-.09)),.055,'#6d4bd8',{dz:.3})});
+  if(m.pi&&o.pi){[1,-1].forEach((s,n)=>{for(let x=-.75;x<=.76;x+=.25){const k=1-Math.abs(x)/1.1;ball([x,0,s*.55],.3*k+.08,sel==='pi'?'#ff8a6e':'#5aaef5',{glass:1,pk:'pi'})}})}
+  if(o.ang)m.ang.forEach(([i,j,lab])=>{const c=A[0].p,u=V(...sub(A[i].p,c)),v=V(...sub(A[j].p,c)),pts=[],rr=.55;const om=Math.acos(Math.max(-1,Math.min(1,dot(u,v))));
+   if(om>3.1){const pp=Math.abs(u[1])>.9?[0,0,1]:[0,1,0];for(let k=0;k<=24;k++){const a=k/24*Math.PI;pts.push(add(c,sc(add(sc(u,Math.cos(a)),sc(pp,Math.sin(a))),rr)))}}
+   else for(let k=0;k<=20;k++){const tt=k/20,a=Math.sin((1-tt)*om)/Math.sin(om),b=Math.sin(tt*om)/Math.sin(om);pts.push(add(c,sc(add(sc(u,a),sc(v,b)),rr)))}
+   poly(pts,ACC,2.5,.95);text(pts[Math.floor(pts.length/2)],lab,'#fff',13,{pill:ACC,dy:0})});
+  if(o.pol)m.bonds.forEach(([i,j])=>{const a=A[i],b=A[j],dE=en(b.e)-en(a.e);if(Math.abs(dE)<.3)return;const lo=dE>0?a:b,hiA=dE>0?b:a;
+   const dir=V(...sub(hiA.p,lo.p)),pp=Math.abs(dir[1])>.9?[1,0,0]:[0,1,0],off=sc(V(dir[1]*pp[2]-dir[2]*pp[1],dir[2]*pp[0]-dir[0]*pp[2],dir[0]*pp[1]-dir[1]*pp[0]),.3);
+   const s=add(add(lo.p,sc(dir,EL[lo.e][2]*.9)),off),e=add(add(hiA.p,sc(dir,-EL[hiA.e][2]*1.1)),off);line(s,e,ACC,2.5,1,{dz:.4});
+   const E=prj(e),Sx=prj(s),ang=Math.atan2(E[1]-Sx[1],E[0]-Sx[0]);SC.push({z:1e3,t:'arrow',q:E,a:ang});
+   const mid=add(lo.p,sc(dir,.15)),cross=add(add(s,sc(dir,.12)),sc(off,.35));line(add(cross,sc(off,-.12)),add(cross,sc(off,.12)),ACC,2.5,1,{dz:.4});
+})
+  if(o.pol){const q={};m.bonds.forEach(([i,j])=>{const d=en(A[j].e)-en(A[i].e);if(Math.abs(d)<.3)return;q[i]=(q[i]||0)+d;q[j]=(q[j]||0)-d});
+   Object.keys(q).forEach(i=>{const a=A[i],rp=EL[a.e][2]*S*prj(a.p)[3];text(a.p,q[i]>0?'δ+':'δ−',ACC,13,{w:800,dx:rp*.85,dy:-rp*.85,pill:CARD})})}},
+ parts(){const p=m.atoms.map((a,i)=>['a'+i,a.e+(i===0&&cent?' (center)':'')]);m.bonds.forEach((b,k)=>p.push(['b'+k,m.atoms[b[0]].e+(b[2]===2?'=':b[2]===3?'≡':'–')+m.atoms[b[1]].e]));m.lp.forEach((l,k)=>p.push(['l'+k,'Lone pair '+(k+1)]));if(m.pi)p.push(['pi','π bond']);return p},
+ panel(){const d=meta;let h='<h3>'+MOL[id][0]+' <span class="muted">'+MOL[id][1]+'</span></h3>';
+  if(d.bond)h+='<dl class="m3dl"><dt>Bond</dt><dd>'+d.bond[0]+'</dd><dt>Bond length</dt><dd>'+d.bond[1]+'</dd><dt>Energy to break it</dt><dd>'+d.bond[2]+'</dd></dl><p class="m3n">Your teacher’s note: shorter bonds are stronger, and multiple bonds are shorter than single bonds.</p>';
+  else if(d.eg)h+='<dl class="m3dl">'+(d.axe?'<dt>AXE</dt><dd>'+d.axe+'</dd>':'')+'<dt>Electron domains</dt><dd>'+d.dom+'</dd><dt>Electron geometry</dt><dd>'+d.eg+'</dd><dt>Molecular shape</dt><dd>'+d.mg+'</dd><dt>Bond angle</dt><dd>'+d.angle+'</dd><dt>Polarity</dt><dd><span class="m3tag '+(d.polar?'p':'n')+'">'+(d.polar?'Polar':'Nonpolar')+'</span></dd></dl>';
+  h+='<p class="m3n">'+d.why+'</p>'+(d.extra?'<p class="m3n">'+d.extra+'</p>':'');
+  const tg=[['lab','Atom labels']];if(m.lp.length)tg.push(['lp','Lone pairs']);if(m.ang.length)tg.push(['ang','Bond angle']);if(!d.bond&&!m.pi)tg.push(['pol','Polarity arrows (δ+ → δ−)']);if(m.pi)tg.push(['pi','π bond clouds']);
+  return h+tog(tg)},
+ explain(k){const A=m.atoms;
+  if(k[0]==='a'){const i=+k.slice(1),a=A[i],E=EL[a.e],b=m.bonds.filter(x=>x[0]===i||x[1]===i),n=lpCount(i);
+   let s='<b>'+E[0]+' ('+a.e+')</b> · group '+E[5]+' · '+E[4]+' valence e⁻ · electronegativity '+E[3].toFixed(2)+'<br>';
+   if(i===0&&cent)s+='Central atom: '+b.length+' bonded atoms + '+n+' lone pair'+(n===1?'':'s')+' = <b>'+(b.length+n)+' electron domains</b>. It goes in the middle because it can make the most bonds (and is the less electronegative one if there\u2019s a tie): step 2 of her Lewis method.';
+   else{const bb=b[0];const o=A[bb[0]===i?bb[1]:bb[0]];s+='Joined to '+o.e+' by a '+(['','single (σ)','double (σ + π)','triple (σ + 2π)'][bb[2]])+' bond. '+(n?'It keeps '+n+' lone pair'+(n>1?'s':'')+' (purple).':a.e==='H'?'H only needs 2 electrons (a duet), so it has no lone pairs.':lpOuter[a.e]!=null?'In the Lewis structure it also has '+lpOuter[a.e]+' lone pairs (hidden here to keep the shape clear).':'')}
+   return s}
+  if(k[0]==='b'){const[i,j,ord]=m.bonds[+k.slice(1)],a=A[i],b=A[j],d=Math.abs(en(a.e)-en(b.e));const typ=d<.3?'nonpolar covalent':d<=1.7?'polar covalent':'ionic';
+   let s='<b>'+a.e+(ord===2?'=':ord===3?'≡':'–')+b.e+'</b>: '+(['','single bond: 1 shared pair, 1 σ bond','double bond: 2 shared pairs, 1 σ + 1 π','triple bond: 3 shared pairs, 1 σ + 2 π'][ord])+'.<br>ΔEN = |'+en(a.e).toFixed(2)+' − '+en(b.e).toFixed(2)+'| = <b>'+d.toFixed(2)+'</b> → <b>'+typ+'</b> by your teacher’s cutoffs (below 0.3 nonpolar, 0.3–1.7 polar, above 1.7 ionic).';
+   if(d>=.3){const hi=en(a.e)>en(b.e)?a.e:b.e,lo=hi===a.e?b.e:a.e;s+=' '+hi+' pulls the shared electrons harder, so '+hi+' is δ− and '+lo+' is δ+.'}
+   if(meta.bond)s+='<br>Length '+meta.bond[1]+', takes '+meta.bond[2]+' to break.';return s}
+  if(k[0]==='l')return'<b>Lone pair</b> on '+A[m.lp[+k.slice(1)][0]].e+': 2 electrons that aren’t shared. Lone pairs take up <b>more room</b> than bonding pairs, so they push the bonds closer together. That’s why the angle shrinks from the ideal value. They count as electron domains for the <i>geometry</i>, but not for the <i>shape</i>.';
+  if(k==='pi')return'<b>π (pi) bond</b>: the p orbitals on the two carbons overlap side by side, above and below the line between the nuclei. The σ bond is the head-on overlap right between them. A double bond is 1 σ + 1 π.';
+  return''}}}
+
+/* ---------- orbitals ---------- */
+const ORB={'1s':['1s','s',1],'2s':['2s','s',2],'2px':['2pₓ','px',2],'2py':['2p_y','py',2],'2pz':['2p_z','pz',2],'2p':['All three 2p','p3',2],'3dxy':['3d_xy','dxy',3],'3dxz':['3d_xz','dxz',3],'3dyz':['3d_yz','dyz',3],'3dx2':['3d_x²−y²','dx2',3],'3dz2':['3d_z²','dz2',3]};
+const OC={};
+function gam(k){let s=0;for(let i=0;i<k;i++)s-=Math.log(Math.random()||1e-9);return s}
+function angF(t,x,y,z){switch(t){case's':return 1;case'px':return x;case'py':return y;case'pz':return z;case'dxy':return 2*x*y;case'dxz':return 2*x*z;case'dyz':return 2*y*z;case'dx2':return x*x-y*y;case'dz2':return(3*z*z-1)/2}}
+function orbPts(id){if(OC[id])return OC[id];const[,t,n]=ORB[id],out=[];const types=t==='p3'?['px','py','pz']:[t];const N=t==='p3'?3000:t[0]==='d'?2600:2000;
+ for(const tt of types){let c=0,g=0;while(c<N/types.length&&g<4e5){g++;const z=Math.random()*2-1,ph=Math.random()*6.2832,s=Math.sqrt(1-z*z),x=s*Math.cos(ph),y=s*Math.sin(ph),a=angF(tt,x,y,z);
+  if(Math.random()>a*a)continue;let r;
+  if(tt==='s'&&n===2){do{r=gam(3)*.95}while(Math.random()>Math.pow(2-r/1.1,2)/4);}else r=tt==='s'?gam(3)*.45:tt[0]==='p'?gam(5)*.42:gam(7)*.36;
+  if(r>4.6)continue;out.push([x*r,y*r,z*r,a>=0?0:1,tt]);c++}}
+ // orient: y is up on screen, chemistry z -> our y
+ out.forEach(p=>{const t2=p[1];p[1]=p[2];p[2]=-t2});return OC[id]=out}
+function orbModel(id){const pts=orbPts(id),[nm,t,n]=ORB[id];rad=4.2;const ph=['#5aaef5','#ff8a6e'],p3c={px:'#ff8a6e',py:'#2fcfa5',pz:'#5aaef5'};
+ const info={s:['s','1','2','a sphere around the nucleus'],p:['p','3','6','a dumbbell (two lobes) along one axis'],d:['d','5','10','four lobes (or a dumbbell with a ring for d_z²)']}[t[0]==='p'?'p':t[0]];
+ return{render(){const o=ST.opt;
+  if(o.ax){const L=4.4;[[[L,0,0],'x'],[[0,L,0],'z'],[[0,0,-L],'y']].forEach(([v,l])=>{line(sc(v,-1),v,MUTE,1.2,.55,{dz:-50});text(sc(v,1.06),l,MUTE,13,{w:600})})}
+  const front=[],back=[];
+  for(const p of pts){const q=prj(p);(q[2]>0?front:back).push(q[0],q[1],q[3],p[3],p[4])}
+  SC.push({z:-.5,t:'pts',a:back});ball([0,0,0],.16,'#f7b733',{pk:'nuc',hi:ST.sel==='nuc'});SC.push({z:.5,t:'pts',a:front});
+  this._pc=t==='p3'?p3c:null},
+ parts(){return[['nuc','Nucleus'],['lobe','Electron cloud']]},
+ panel(){return'<h3>'+nm+' orbital</h3><dl class="m3dl"><dt>Energy level (n)</dt><dd>'+n+'</dd><dt>Sublevel</dt><dd>'+info[0]+'</dd><dt>Orbitals in this sublevel</dt><dd>'+info[1]+'</dd><dt>Max electrons in sublevel</dt><dd>'+info[2]+'</dd><dt>Each orbital holds</dt><dd>2 electrons (opposite spins)</dd></dl><p class="m3n">Shape: '+info[3]+'. The dots show where the electron is likely to be found (an electron cloud, not a fixed path). '+(t==='p3'?'The three p orbitals point along x, y and z (colored separately here).':t==='s'?'':'Colors show the two phases (+ and −) of the wave; the electron is never found exactly on the node between lobes.')+(id==='2s'?' A 2s orbital is bigger than 1s and has a hollow node inside, like a ball in a shell.':'')+'</p><p class="m3n">Filling order (Aufbau): 1s 2s 2p 3s 3p 4s 3d 4p. Hund’s rule: one electron in each orbital of a sublevel before any pair up. Pauli: 2 per orbital, opposite spins.</p>'+tog([['ax','Axes']])},
+ explain(k){if(k==='nuc')return'<b>Nucleus</b> (drawn much larger than real so you can see it): protons and neutrons. The orbital is the region around it where the electron is likely to be.';
+  return'<b>Electron cloud</b> of the '+nm+' orbital. Denser dots = higher chance of finding the electron there. Up to 2 electrons can share this orbital.'},
+ pickPts:true}}
+
+/* ---------- atom builder ---------- */
+const AT=[['H','Hydrogen',1,1],['He','Helium',4,0],['Li','Lithium',7,1],['Be','Beryllium',9,2],['B','Boron',11,0],['C','Carbon',12,0],['N','Nitrogen',14,-3],['O','Oxygen',16,-2],['F','Fluorine',19,-1],['Ne','Neon',20,0],['Na','Sodium',23,1],['Mg','Magnesium',24,2],['Al','Aluminum',27,3],['Si','Silicon',28,0],['P','Phosphorus',31,-3],['S','Sulfur',32,-2],['Cl','Chlorine',35,-1],['Ar','Argon',40,0],['K','Potassium',39,1],['Ca','Calcium',40,2]];
+const NG={2:'He',10:'Ne',18:'Ar'};
+function shells(e){const c=[2,8,8,2],o=[];for(const m of c){if(e<=0)break;o.push(Math.min(m,e));e-=m}return o}
+function config(e){const sub=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2]],o=[];for(const[s,m]of sub){if(e<=0)break;const k=Math.min(m,e);o.push(s+'<sup>'+k+'</sup>');e-=k}return o.join(' ')}
+function nobleCfg(e){const base=e>=18?18:e>=10?10:e>=2?2:0;if(!base||base===e)return e===base&&base?'['+NG[base]+'] (full, like a noble gas)':config(e);const sub=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2]];let k=e,acc=0,o=[];for(const[s,m]of sub){const t=Math.min(m,k);if(acc>=base&&t>0)o.push(s+'<sup>'+t+'</sup>');acc+=t;k-=t;if(k<=0)break}return'['+NG[base]+'] '+o.join(' ')}
+const sup=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]);
+function atomModel(){const a=AT[ST.Z-1],Z=ST.Z,N=a[2]-Z,ch=ST.ion?a[3]:0,E=Z-ch,sh=shells(E),n=Z+N;
+ const nuc=[],Rn=.2*Math.cbrt(n)*1.15;let pc=0;for(let i=0;i<n;i++){const t=(i+.5)/n,r=Rn*Math.cbrt(t),phi=Math.acos(1-2*t),th=i*2.39996;
+  nuc.push([r*Math.sin(phi)*Math.cos(th),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(th)])}
+ const isP=[];{let p=Z;for(let i=0;i<n;i++){const want=Math.round((i+1)*Z/n)-Math.round(i*Z/n);isP.push(want>0&&p-->0)}}
+ const radii=[1.5,2.45,3.35,4.2].map(r=>r+Rn),tilt=[0,16,-16,28].map(x=>x*D2);rad=radii[sh.length-1]+.5;
+ const ringP=(k,u)=>{const r=radii[k],c=Math.cos(tilt[k]),s=Math.sin(tilt[k]);return[r*Math.cos(u),r*Math.sin(u)*c,r*Math.sin(u)*s]};
+ return{anim:true,render(t){const sel=ST.sel;
+  nuc.forEach((p,i)=>ball(p,.2,isP[i]?'#ff5d5d':'#9aa3b5',{pk:'nuc',hi:sel==='nuc'&&false}));
+  if(sel==='nuc')ball([0,0,0],Rn+.25,'#ff8a6e',{glass:1,dz:-9});
+  sh.forEach((cnt,k)=>{const pts=[];for(let i=0;i<=64;i++)pts.push(ringP(k,i/64*6.2832));poly(pts,sel==='s'+k?ACC:MUTE,sel==='s'+k?2.5:1.2,sel==='s'+k?1:.5);
+   const val=k===sh.length-1;for(let i=0;i<cnt;i++){const u=i/cnt*6.2832+t*(.9/(k+1))*(ST.opt.spin?1:0);ball(ringP(k,u),.15,val?'#f7b733':'#5aaef5',{pk:'s'+k,hi:sel==='s'+k})}})},
+ parts(){return[['nuc','Nucleus']].concat(sh.map((c,k)=>['s'+k,'Shell '+(k+1)]))},
+ panel(){const val=sh[sh.length-1];let dots='';
+  const sym=a[0],L=ch>0?0:ch<0?8:Z===2?2:val;
+  const pos=[[0,-1],[1,0],[0,1],[-1,0]];let cnt=[0,0,0,0];for(let i=0;i<L;i++)cnt[i%4]++;
+  dots=pos.map(([x,y],i)=>Array.from({length:cnt[i]},(_,j)=>{const off=(j-(cnt[i]-1)/2)*9;return'<circle cx="'+(40+x*24+(y?off:0))+'" cy="'+(40+y*24+(x?off:0))+'" r="3.2"/>'}).join('')).join('');
+  const q3=a[3];const ionNote=q3?(q3>0?'loses '+q3:'gains '+(-q3))+' electron'+(Math.abs(q3)>1?'s':'')+' to become '+sym+(Math.abs(a[3])>1?sup(Math.abs(a[3])):'')+(a[3]>0?'⁺':'⁻'):'';
+  return'<h3>'+a[1]+(ch?' ion':'')+' <span class="muted">'+sym+(ch?(Math.abs(ch)>1?sup(Math.abs(ch)):'')+(ch>0?'⁺':'⁻'):'')+'</span></h3>'+
+  '<div class="m3row"><label class="m3sl">Element <select class="sel" id="m3z">'+AT.map((x,i)=>'<option value="'+(i+1)+'"'+(i+1===Z?' selected':'')+'>'+(i+1)+' · '+x[1]+'</option>').join('')+'</select></label></div>'+
+  (a[3]?'<label class="m3t"><input type="checkbox" id="m3ion"'+(ST.ion?' checked':'')+'> Make its ion ('+ionNote+')</label>':'<p class="m3n">'+a[1]+(Z===2||Z===10||Z===18?' is a noble gas: its outer shell is already full, so it doesn’t form ions.':' usually shares electrons instead of forming an ion.')+'</p>')+
+  '<dl class="m3dl"><dt>Atomic number</dt><dd>'+Z+' (= protons)</dd><dt>Mass number</dt><dd>'+n+' (protons + neutrons)</dd><dt>Protons</dt><dd>'+Z+'</dd><dt>Neutrons</dt><dd>'+n+' − '+Z+' = '+N+'</dd><dt>Electrons</dt><dd>'+E+(ch?' ('+Z+(ch>0?' − ':' + ')+Math.abs(ch)+')':'')+'</dd><dt>Electrons per shell</dt><dd>'+sh.join(', ')+'</dd><dt>Configuration</dt><dd>'+config(E)+'</dd><dt>Noble gas notation</dt><dd>'+nobleCfg(E)+'</dd><dt>Valence electrons</dt><dd>'+(ch?(E===2||E===10||E===18?'0 extra: a full outer shell, like a noble gas':val):val)+'</dd></dl>'+
+  '<div class="m3lewis"><svg viewBox="0 0 80 80" aria-label="Lewis dot diagram"><text x="40" y="47" text-anchor="middle"'+(ch?' font-size="15"':'')+'>'+(ch?'['+sym+']'+(Math.abs(ch)>1?sup(Math.abs(ch)):'')+(ch>0?'⁺':'⁻'):sym)+'</text><g>'+dots+'</g></svg><span>Lewis dot diagram'+(ch?' (the ion’s outer shell)':'')+'</span></div>'+
+  '<p class="m3n">Gold electrons are the valence (outer shell) electrons. Red balls are protons, gray balls are neutrons. Shells here are the simple Bohr picture; real electrons are in orbitals (see the Orbitals tab).</p>'+tog([['spin','Move electrons and spin']])},
+ explain(k){if(k==='nuc')return'<b>Nucleus</b>: '+Z+' protons (+) and '+N+' neutrons (no charge). Almost all the mass is here, but it’s tiny compared to the atom. Mass number '+n+' = protons + neutrons.'+(Z===17?' Real chlorine is a mix of Cl-35 and Cl-37 isotopes, which is why the average atomic mass is 35.45.':'');
+  const s=+k.slice(1);return'<b>Shell '+(s+1)+'</b> (energy level n = '+(s+1)+'): '+sh[s]+' electron'+(sh[s]>1?'s':'')+'. '+(s===sh.length-1?'This is the outer shell, so these are the <b>valence electrons</b>: they’re the ones used in bonding.':'An inner shell: these are core electrons.')+' Shells hold 2, then 8, then 8 (for the first 20 elements).'}}}
+
+/* ---------- NaCl crystal ---------- */
+function xtalModel(){const sp=ST.opt.apart?2.3:1.5,ions=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)ions.push({na:(i+j+k+3)%2===1?false:true,g:[i,j,k],p:[i*sp,j*sp,k*sp]});
+ ions.forEach(o=>o.na=((o.g[0]+o.g[1]+o.g[2])%2+2)%2===0);rad=sp*1.75+.8;
+ return{render(){const sel=ST.sel,si=sel?+sel.slice(1):-1,S0=si>=0?ions[si]:null;
+  const nb=S0?ions.map((o,i)=>i).filter(i=>{const d=sub(ions[i].g,S0.g);return Math.abs(d[0])+Math.abs(d[1])+Math.abs(d[2])===1}):[];
+  if(ST.opt.apart)ions.forEach((a,i)=>ions.forEach((b,j)=>{if(j<=i)return;const d=sub(a.g,b.g);if(Math.abs(d[0])+Math.abs(d[1])+Math.abs(d[2])===1)line(a.p,b.p,MUTE,1,.35,{dz:-.6})}));
+  nb.forEach(i=>line(S0.p,ions[i].p,ACC,3,.9,{dz:-.3}));
+  ions.forEach((o,i)=>ball(o.p,o.na?.34:.52,o.na?'#a07bff':'#2fcf7d',{lab:ST.opt.lab?(o.na?'Na⁺':'Cl⁻'):'',pk:'i'+i,hi:i===si||nb.includes(i),al:S0&&!(i===si||nb.includes(i))?.35:1}))},
+ parts(){return[['i13','Center Na⁺'],['i12','A Cl⁻ ion'],['i0','Corner ion']]},
+ panel(){return'<h3>Sodium chloride <span class="muted">NaCl crystal lattice</span></h3><dl class="m3dl"><dt>Bond type</dt><dd>Ionic (metal + nonmetal)</dd><dt>ΔEN</dt><dd>3.16 − 0.93 = 2.23 (above 1.7 → ionic)</dd><dt>Each ion touches</dt><dd>6 ions of the opposite charge</dd><dt>Ratio</dt><dd>1 Na⁺ : 1 Cl⁻ → formula unit NaCl</dd></dl><p class="m3n">There are no separate "molecules" in an ionic compound: just a repeating 3-D pattern of + and − ions held by electrostatic attraction (an ionic bond). That’s why the formula is the lowest ratio (a <b>formula unit</b>). Click any ion to see its 6 neighbors.</p><p class="m3n">Properties: high melting point, hard but brittle, and it conducts electricity only when melted or dissolved (the ions can move).</p>'+tog([['lab','Ion labels'],['apart','Pull the ions apart']])},
+ explain(k){const o=ions[+k.slice(1)];const corner=o.g.every(v=>v!==0);return o.na?'<b>Na⁺ (sodium ion)</b>: Na (1 valence electron) <b>lost 1 e⁻</b> and now has the same electron setup as neon: 1s² 2s² 2p⁶. It’s the smaller ion because it lost its whole outer shell. '+(corner?'This one is on the edge of the piece shown; inside a real crystal every ion has 6 neighbors.':'It’s surrounded by 6 Cl⁻ ions (highlighted).')
+  :'<b>Cl⁻ (chloride ion)</b>: Cl (7 valence electrons) <b>gained 1 e⁻</b> to fill its outer shell, like argon. It’s the bigger ion. '+(corner?'On the edge of this piece, so fewer neighbors are shown.':'It’s surrounded by Na⁺ ions on every side.')}}}
+
+/* ---------- reactions ---------- */
+const MG={H2:()=>[['H',-.37,0,0],['H',.37,0,0]],O2:()=>[['O',-.6,0,0],['O',.6,0,0]],H2O:()=>[['O',0,.2,0],['H',.76,-.38,0],['H',-.76,-.38,0]],CO2:()=>[['C',0,0,0],['O',1.16,0,0],['O',-1.16,0,0]],
+ CH4:()=>[['C',0,0,0]].concat(TETRA.map(d=>['H',d[0]*1.09,d[1]*1.09,d[2]*1.09])),H2O2:()=>[['O',-.73,0,0],['O',.73,0,0],['H',-1.05,.85,.35],['H',1.05,.85,-.35]],
+ C2H6:()=>{const o=[['C',-.77,0,0],['C',.77,0,0]];for(let i=0;i<3;i++){const a=(i*120)*D2,b=(i*120+60)*D2;o.push(['H',-1.15,Math.cos(a)*1.0,Math.sin(a)*1.0]);o.push(['H',1.15,Math.cos(b)*1.0,Math.sin(b)*1.0])}return o}};
+const MB={H2:[[0,1,1]],O2:[[0,1,2]],H2O:[[0,1,1],[0,2,1]],CO2:[[0,1,2],[0,2,2]],CH4:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],H2O2:[[0,1,1],[0,2,1],[1,3,1]],C2H6:[[0,1,1],[0,2,1],[0,4,1],[0,6,1],[1,3,1],[1,5,1],[1,7,1]]};
+const MN={H2:'H₂',O2:'O₂',H2O:'H₂O',CO2:'CO₂',CH4:'CH₄',H2O2:'H₂O₂',C2H6:'C₂H₆'};
+const RX={r1:['Combustion','CH₄ + 2 O₂ → CO₂ + 2 H₂O',[['CH4',1],['O2',2]],[['CO2',1],['H2O',2]],'Combustion: a substance reacts with O₂ and gives off heat and light. A hydrocarbon burns to CO₂ + H₂O (CₓHᵧ + O₂ → CO₂ + H₂O).'],
+ r2:['Synthesis','2 H₂ + O₂ → 2 H₂O',[['H2',2],['O2',1]],[['H2O',2]],'Synthesis: A + B → AB. Two or more substances make one product. When two elements react, it’s always synthesis.'],
+ r3:['Decomposition','2 H₂O₂ → 2 H₂O + O₂',[['H2O2',2]],[['H2O',2],['O2',1]],'Decomposition: AB → A + B. One compound breaks into simpler substances (her example).'],
+ r4:['Her balancing example','2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O',[['C2H6',2],['O2',7]],[['CO2',4],['H2O',6]],'Her worked example: rough-balance with fractions (C₂H₆ + 7/2 O₂ → 2CO₂ + 3H₂O), then multiply everything by 2 to get whole numbers: 2 : 7 : 4 : 6.']};
+function layout(list){const mols=[];list.forEach(([k,c])=>{for(let i=0;i<c;i++)mols.push(k)});const n=mols.length,cols=Math.ceil(Math.sqrt(n*1.6)),rows=Math.ceil(n/cols),gap=2.7,out=[];
+ mols.forEach((k,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,n-r*cols);const cx=(c-(inRow-1)/2)*gap,cy=((rows-1)/2-r)*gap*.85,cz=((i*7)%3-1)*.5,rot=i*1.3;
+  const atoms=MG[k]().map(a=>{const x=a[1],z=a[3];return[a[0],cx+x*Math.cos(rot)-z*Math.sin(rot),cy+a[2],cz+x*Math.sin(rot)+z*Math.cos(rot)]});out.push({k,atoms,c:[cx,cy,cz]})});return out}
+function rxnModel(id){const r=RX[id],A=layout(r[2]),B=layout(r[3]);const ra=[],rb=[],bA=[],bB=[];
+ A.forEach(m=>{const o=ra.length;m.atoms.forEach(a=>ra.push({e:a[0],p:a.slice(1),m}));MB[m.k].forEach(b=>bA.push([b[0]+o,b[1]+o,b[2]]))});
+ B.forEach(m=>{const o=rb.length;m.atoms.forEach(a=>rb.push({e:a[0],p:a.slice(1),m}));MB[m.k].forEach(b=>bB.push([b[0]+o,b[1]+o,b[2]]))});
+ const map=new Array(ra.length).fill(-1),used=new Set();const pairs=[];ra.forEach((a,i)=>rb.forEach((b,j)=>{if(a.e===b.e)pairs.push([len(sub(a.p,b.p)),i,j])}));pairs.sort((x,y)=>x[0]-y[0]);
+ for(const[,i,j]of pairs){if(map[i]<0&&!used.has(j)){map[i]=j;used.add(j)}}
+ const inv=[];map.forEach((j,i)=>inv[j]=i);
+ let mr=0;ra.concat(rb).forEach(a=>mr=Math.max(mr,len(a.p)+.6));rad=mr;
+ const cnt=L=>{const c={};L.forEach(([k,n])=>MG[k]().forEach(a=>c[a[0]]=(c[a[0]]||0)+n));return c};const cA=cnt(r[2]),cB=cnt(r[3]);
+ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;const radOf={C:.34,H:.24,O:.33};
+ return{anim:true,render(){const T=ST.rt,m=ease(Math.min(1,Math.max(0,(T-.25)/.5))),fa=1-Math.min(1,T/.25),fb=Math.max(0,(T-.75)/.25);
+  const P=ra.map((a,i)=>{const b=rb[map[i]].p;const mid=add(sc(add(a.p,b),.5),[0,0,Math.sin(m*Math.PI)*((i%3)-1)*.6]);return m<.5?add(sc(a.p,1-2*m),sc(mid,2*m)):add(sc(mid,2-2*m),sc(b,2*m-1))});
+  const brk=1-Math.min(1,T/.25)*0;// explode slightly
+  ra.forEach((a,i)=>ball(P[i],radOf[a.e],EL[a.e][1],{lab:ST.opt.lab?a.e:'',pk:'x'+i,hi:ST.sel==='x'+i}));
+  if(fa>0)bA.forEach(([i,j,o])=>stick(P[i],P[j],EL[ra[i].e][1],EL[ra[j].e][1],o,{al:fa},radOf[ra[i].e],radOf[ra[j].e]));
+  if(fb>0)bB.forEach(([i,j,o])=>{const a=inv[i],b=inv[j];stick(P[a],P[b],EL[rb[i].e][1],EL[rb[j].e][1],o,{al:fb},radOf[rb[i].e],radOf[rb[j].e])});
+  if(T<.2)A.forEach(mm=>text(add(mm.c,[0,-1.05,0]),MN[mm.k],INK,13,{al:1-T/.2,w:700}));
+  if(T>.8)B.forEach(mm=>text(add(mm.c,[0,-1.05,0]),MN[mm.k],INK,13,{al:(T-.8)/.2,w:700}))},
+ parts(){return[]},
+ panel(){const els=Object.keys(cA);return'<h3>'+r[0]+' <span class="muted">balanced equation</span></h3><p class="m3eq">'+r[1]+'</p>'+
+  '<div class="m3play"><button class="btn" id="m3go">'+(ST.rt>=1?'↺ Replay':'▶ Play reaction')+'</button><input type="range" id="m3rt" min="0" max="1000" value="'+Math.round(ST.rt*1000)+'" aria-label="Reaction progress"></div>'+
+  '<p class="m3n" id="m3stage2">'+stageText()+'</p><table class="m3cnt"><thead><tr><th>Atom</th><th>Reactants</th><th>Products</th></tr></thead><tbody>'+els.map(e=>'<tr><td>'+e+'</td><td>'+cA[e]+'</td><td>'+cB[e]+'</td></tr>').join('')+'</tbody></table>'+
+  '<p class="m3n">Same number of each atom on both sides: atoms are only <b>rearranged</b>, never created or destroyed. Coefficients count molecules; "everything multiplies," so 2 H₂O = 4 H + 2 O.</p><p class="m3n">'+r[4]+'</p>'+tog([['lab','Atom labels']])},
+ explain(k){const i=+k.slice(1),a=ra[i],b=rb[map[i]];return'<b>'+EL[a.e][0]+' atom</b>: starts in '+MN[a.m.k]+' and ends up in '+MN[b.m.k]+'. Bonds break and new ones form, but the atom itself stays the same.'}}}
+function stageText(){const T=ST.rt;return T<.02?'Reactants: press play to watch the bonds break and the atoms rearrange.':T<.3?'Bonds in the reactants break…':T<.75?'Atoms move to new partners…':T<.99?'New bonds form…':'Products: same atoms, new arrangement.'}
+
+/* ---------- toggles ---------- */
+function tog(list){return'<div class="m3tg">'+list.map(([k,l])=>'<label class="m3t"><input type="checkbox" data-opt="'+k+'"'+(ST.opt[k]?' checked':'')+'> '+l+'</label>').join('')+'</div>'}
+
+/* ---------- UI ---------- */
+function names(g,k){if(g==='orb')return ORB[k][0];if(g==='rxn')return RX[k][0];if(g==='atom')return'Atom builder';if(g==='xtal')return'NaCl';return MOL[k][0]}
+function build(){const g=GROUPS.find(x=>x[0]===ST.g);ST.sel=null;
+ $('#m3g').innerHTML=GROUPS.map(x=>'<button class="chip'+(x[0]===ST.g?' on':'')+'" data-g="'+x[0]+'">'+x[1]+'</button>').join('');
+ $('#m3list').innerHTML=g[2].length>1?g[2].map(k=>'<button class="chip'+(k===ST.m?' on':'')+'" data-m="'+k+'">'+names(ST.g,k)+'</button>').join(''):'';$('#m3list').hidden=g[2].length<2;
+ vx=vy=0;if(ST.g==='rxn'){R=rotX(.14);zoom=1}else if(ST.g==='atom'){R=mul(rotX(-.25),rotY(.3));zoom=1}else if(ST.m==='c2h4'){R=mul(rotX(.95),rotY(-.35))}
+ cur=ST.g==='orb'?orbModel(ST.m):ST.g==='atom'?atomModel():ST.g==='xtal'?xtalModel():ST.g==='rxn'?rxnModel(ST.m):molModel(ST.m);
+ panel();kick()}
+function panel(){$('#m3p').innerHTML=cur.panel()+'<div class="m3sel" id="m3sel" aria-live="polite">'+(ST.sel?cur.explain(ST.sel):'<span class="muted">'+(ST.g==='rxn'?'Tap an atom to see where it ends up.':'Tap any '+(ST.g==='orb'?'part':ST.g==='atom'?'shell or the nucleus':ST.g==='xtal'?'ion':'atom, bond or lone pair')+' in the model to have it explained.')+'</span>')+'</div>'+
+ (cur.parts().length?'<div class="m3parts"><small>Or pick a part:</small>'+cur.parts().map(([k,l])=>'<button class="chip'+(ST.sel===k?' on':'')+'" data-pk="'+k+'">'+l+'</button>').join('')+'</div>':'');
+ const sel=$('#m3sel');if(sel)sel.scrollTop=0}
+function select(k){ST.sel=ST.sel===k?null:k;panel();kick()}
+$('#m3g').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;ST.g=b.dataset.g;ST.m=GROUPS.find(x=>x[0]===ST.g)[2][0];ST.rt=0;ST.play=0;resetView();build()};
+$('#m3list').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;ST.m=b.dataset.m;ST.rt=0;ST.play=0;build()};
+$('#m3p').addEventListener('change',e=>{const t=e.target;if(t.dataset.opt){ST.opt[t.dataset.opt]=t.checked?1:0;if(t.dataset.opt==='apart'){cur=xtalModel();}kick();return}
+ if(t.id==='m3z'){ST.Z=+t.value;ST.ion=0;ST.sel=null;cur=atomModel();panel();kick()}if(t.id==='m3ion'){ST.ion=t.checked?1:0;ST.sel=null;cur=atomModel();panel();kick()}});
+$('#m3p').addEventListener('input',e=>{if(e.target.id==='m3rt'){ST.rt=e.target.value/1000;ST.play=0;$('#m3stage2').textContent=stageText();$('#m3go').textContent=ST.rt>=1?'↺ Replay':'▶ Play reaction';kick()}});
+$('#m3p').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(b){select(b.dataset.pk);return}
+ if(e.target.id==='m3go'){if(ST.rt>=1)ST.rt=0;ST.play=1;e.target.textContent='Playing…';kick()}});
+$('#m3reset').onclick=()=>{resetView();ST.sel=null;panel();kick()};
+$('#m3in').onclick=()=>{zoom=Math.min(3,zoom*1.2);kick()};$('#m3out').onclick=()=>{zoom=Math.max(.5,zoom/1.2);kick()};
+
+/* ---------- input ---------- */
+const pts=new Map();let downAt=null,vx=0,vy=0,idle=0,moved=0,pinch0=0,zoom0=1;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);idle=performance.now();
+ if(pts.size===1){downAt=[e.clientX,e.clientY,performance.now()];moved=0;vx=vy=0}else if(pts.size===2){const[a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom0=zoom}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);idle=performance.now();
+ if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);R=mul(mul(rotX(dy*.009),rotY(dx*.009)),R);vx=dx*.009;vy=dy*.009;kick()}
+ else if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoom=Math.min(3,Math.max(.5,zoom0*d/pinch0));moved=99;kick()}});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+ if(downAt&&moved<6&&performance.now()-downAt[2]<500){vx=vy=0;pick(e)}downAt=null;kick()}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.5,zoom*Math.exp(-e.deltaY*.0015)));idle=performance.now();kick()},{passive:false});
+cv.addEventListener('keydown',e=>{const k=e.key,s=.15;if(k==='ArrowLeft')R=mul(rotY(-s),R);else if(k==='ArrowRight')R=mul(rotY(s),R);else if(k==='ArrowUp')R=mul(rotX(-s),R);else if(k==='ArrowDown')R=mul(rotX(s),R);else if(k==='+'||k==='=')zoom=Math.min(3,zoom*1.15);else if(k==='-')zoom=Math.max(.5,zoom/1.15);else return;e.preventDefault();idle=performance.now();kick()});
+function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;
+ for(const p of PK){let d;if(p.seg){const[A,B]=p.seg,ab=[B[0]-A[0],B[1]-A[1]],t=Math.max(0,Math.min(1,((x-A[0])*ab[0]+(y-A[1])*ab[1])/(ab[0]*ab[0]+ab[1]*ab[1]||1)));d=Math.hypot(x-A[0]-ab[0]*t,y-A[1]-ab[1]*t)}else d=Math.hypot(x-p.x,y-p.y);
+  if(d<=p.r+3&&(!best||p.z>best.z))best={k:p.k,z:p.z}}
+ if(!best&&cur.pickPts){const L=[];for(const it of SC)if(it.t==='pts')for(let i=0;i<it.a.length;i+=5)if(Math.hypot(it.a[i]-x,it.a[i+1]-y)<6){best={k:'lobe'};break}}
+ if(best)select(best.k);else if(ST.sel){ST.sel=null;panel();kick()}}
+
+/* ---------- loop ---------- */
+let raf=0,last=0,clock=0,dirty=1;
+function active(){return location.hash==='#models'&&!document.hidden}
+function kick(){dirty=1;if(!raf&&active())raf=requestAnimationFrame(frame)}
+function size(){const r=stage.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+function frame(ts){raf=0;if(!active())return;const dt=Math.min(.05,last?(ts-last)/1000:0);last=ts;
+ const user=pts.size>0,sinceIdle=ts-idle;let go=0;
+ if(!user&&(Math.abs(vx)>.0005||Math.abs(vy)>.0005)){R=mul(mul(rotX(vy),rotY(vx)),R);vx*=.88;vy*=.88;go=1}
+ if(ST.opt.spin&&!user&&sinceIdle>2500&&ST.g!=='rxn'){R=mul(R,rotY(dt*.35));go=1}
+ if(cur&&cur.anim&&ST.g==='atom'&&ST.opt.spin){clock+=dt;go=1}
+ if(ST.play){ST.rt=Math.min(1,ST.rt+dt/3.2);const s=$('#m3rt');if(s)s.value=Math.round(ST.rt*1000);const st=$('#m3stage2');if(st)st.textContent=stageText();if(ST.rt>=1){ST.play=0;const g=$('#m3go');if(g)g.textContent='↺ Replay'}go=1}
+ if(go||dirty){S=Math.min(W,H)*.46/rad*zoom;clear();cur.render(clock);
+
+  draw();dirty=0}
+ if(go)kick()}
+function dots(a,pc){const ph=['rgba(90,174,245,','rgba(255,138,110,'],pcc={px:'rgba(255,138,110,',py:'rgba(47,207,165,',pz:'rgba(90,174,245,'};
+ for(let i=0;i<a.length;i+=5){const f=a[i+2],s=Math.max(1.3,2.1*f)*DPR;ctx.fillStyle=(pc?pcc[a[i+4]]:ph[a[i+3]])+(DARK?.62:.55)+')';ctx.fillRect(a[i]*DPR-s/2,a[i+1]*DPR-s/2,s,s)}}
+new ResizeObserver(()=>{size();kick()}).observe(stage);
+new MutationObserver(()=>{theme();kick()}).observe(document.documentElement,{attributes:true});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{theme();kick()});
+document.addEventListener('visibilitychange',()=>{last=0;kick()});
+addEventListener('hashchange',()=>{if(location.hash==='#models'){last=0;requestAnimationFrame(()=>{size();theme();kick()})}});
+window.openModels=function(g,m){ST.g=g;ST.m=m||GROUPS.find(x=>x[0]===g)[2][0];ST.rt=0;resetView();build();location.hash='models'};
+resetView();theme();build();size();
+})();
+
 startQuiz();buildFC();newMatch();drawWrite();route();
 }
 </script>
