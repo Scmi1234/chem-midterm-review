@@ -70,7 +70,7 @@ main{padding:28px 0 80px}.view{display:none}.view.on{display:block;animation:in 
 <section class="view" id="v-home">
 <div class="hero">
 <div><h1>Pre-IB Chemistry midterm review</h1>
-<p>Everything from your class review set, answer key and the Midterm Review 2025 sheet, plus the standard Chapter 1–8 topics those sheets don't show, with videos for every unit. The real test mixes multiple choice with show-your-work questions. Pick a unit to read, or pick the way you like to study below.</p>
+<p>Everything from your class review set, answer key and the Midterm Review 2025 sheet, plus your teacher’s class notes and chapter-test checklists from the OneNote notebook, with videos for every unit. The real test mixes multiple choice with show-your-work questions. Pick a unit to read, or pick the way you like to study below.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="#learn" style="text-decoration:none">Start with the notes</a><a class="btn" href="#quiz" style="text-decoration:none">Jump to the practice test</a></div></div>
 <div class="ptab" id="tiles"></div>
 </div>
@@ -99,6 +99,8 @@ main{padding:28px 0 80px}.view{display:none}.view.on{display:block;animation:in 
 table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:14px}
 .warn{border-left:4px solid var(--acc);padding:10px 14px;background:var(--soft);border-radius:8px;font-size:15px}
 .trick{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:16px}.trick>b{display:block;margin-bottom:4px}
+.tests{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:14px;padding:14px 18px;margin-bottom:16px}.tests>b{display:block;margin-bottom:6px}.tests p{margin:6px 0;font-size:15px}.tchip{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:700;font-size:13px;border-radius:99px;padding:1px 9px;margin-right:4px}
+.fromclass{border-bottom:2px dashed var(--line);padding-bottom:8px;margin-bottom:8px}.xh{color:var(--mute)}
 .know{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:14px 18px;margin-bottom:16px}.know b{display:block;margin-bottom:4px}.know ul{columns:2 240px;margin:0;padding-left:1.2em}.know li{margin:3px 0;break-inside:avoid}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .vid{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:64px}
@@ -121,7 +123,150 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{bor
 <div id="note"></div>
 <div class="lnav"><button class="btn" id="lprev">← Previous unit</button><a class="btn" id="lquiz" style="text-decoration:none">Test this unit</a><button class="btn pri" id="lnext">Next unit →</button></div>
 </div></div>
-<div id="notesrc" hidden><div id="c1x">
+<div id="notesrc" hidden><div id="c1t">
+<h3>Chapter 1 from class: what chemistry is</h3>
+<ul>
+<li><b>Chemistry</b> = the study of matter and the changes it undergoes. <b>Matter</b> = anything that has mass and takes up space. <b>Mass</b> = the amount of matter in an object.</li>
+<li><b>Scientific law</b> describes <i>what</i> happens (an observed pattern, like "what goes up must come down"). <b>Theory</b> explains <i>why</i> it happens.</li>
+<li><b>Pure research</b> = to gain knowledge for its own sake. <b>Applied research</b> = to solve a specific problem (finding a vaccine, a cancer drug).</li></ul>
+<table class="stack"><thead><tr><th>Branch</th><th>Studies</th></tr></thead><tbody>
+<tr><td>Organic</td><td>Most carbon-containing chemicals (plastics, medicines)</td></tr>
+<tr><td>Inorganic</td><td>Matter that generally doesn't contain carbon (minerals, metals)</td></tr>
+<tr><td>Analytical</td><td>The components and composition of substances</td></tr>
+<tr><td>Physical</td><td>Behavior of matter and energy changes</td></tr>
+<tr><td>Biochemistry</td><td>Matter and processes of living things</td></tr>
+<tr><td>Environmental · Industrial · Polymer · Theoretical · Thermochemistry</td><td>Environment · industry · plastics · chemical interactions · heat in reactions</td></tr></tbody></table>
+<h3>SI units and prefixes</h3>
+<p>The <b>7 SI base units</b>: second (s, time), meter (m, length), kilogram (kg, mass), kelvin (K, temperature), mole (mol, amount), ampere (A, current), candela (cd, light). The <b>liter is a derived unit</b> of volume, and density (g/cm³) is derived too.</p>
+<p>Prefixes: giga 10⁹ · mega 10⁶ · <b>kilo 10³</b> · deci 10⁻¹ · <b>centi 10⁻²</b> · <b>milli 10⁻³</b> · micro 10⁻⁶ · nano 10⁻⁹ · pico 10⁻¹². Your teacher highlighted kilo, centi and milli.</p>
+<h3>Sig figs, the way your class learned them</h3>
+<ol>
+<li>Non-zero digits always count (72.3 → 3).</li>
+<li>Final zeros to the right of the decimal count (6.20 → 3).</li>
+<li>Zeros between significant digits count (60.5 → 3).</li>
+<li>Placeholder zeros don't count (0.0253 and 4320 → 3 each).</li>
+<li>Counting numbers and defined constants have infinite sig figs (6 molecules, 60 s = 1 min).</li></ol>
+<ul>
+<li><b>Rounding with a 5:</b> if the digits after your last sig fig are a 5 followed by a non-zero digit, round up (2.5351 → 2.54). If it's a 5 followed by nothing or zeros, round to the <b>even</b> digit (2.5350 → 2.54, 2.5250 → 2.52).</li>
+<li><b>Error</b> = experimental − accepted. <b>Percent error</b> = |error| ÷ accepted × 100.</li></ul>
+<h3>Graphs</h3>
+<ul>
+<li><b>Circle (pie) graph</b> = parts of a whole. <b>Bar graph</b> = how a quantity varies across categories. <b>Line graph</b>: independent variable on x, dependent variable on y.</li>
+<li><b>Slope</b> = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). A mass-vs-volume line's slope is the density.</li>
+<li><b>Interpolation</b> = reading a value <i>between</i> your data points. <b>Extrapolation</b> = estimating <i>beyond</i> your data points.</li></ul>
+<h3>Chapter 2 from class: matter</h3>
+<ul>
+<li><b>States of matter</b> solid, liquid and gas, plus <b>plasma</b> (gas particles broken into charged particles: lightning, auroras). State changes are <b>physical</b> changes.</li>
+<li><b>5 signs of a chemical reaction:</b> color change, temperature change, light or electricity released, fire, effervescence (gas bubbles). Signal words: rust, corrode, tarnish, burn, rot, ferment, decompose, explode, oxidize.</li>
+<li><b>Conservation of mass</b> (Lavoisier): 10.00 g mercury(II) oxide → 9.26 g mercury + <b>0.74 g</b> oxygen.</li>
+<li><b>Law of definite proportions</b>: a compound always has the same elements in the same proportion by mass, no matter the sample size (sucrose is always 42.20% C).</li>
+<li><b>Law of multiple proportions</b>: when two elements form two compounds, the masses of one element that combine with a fixed mass of the other are in a small whole-number ratio (H₂O vs H₂O₂ → 1 : 2 for oxygen; the two copper chlorides → 2 : 1).</li>
+<li><b>Percent composition</b> = (mass of element ÷ mass of compound) × 100. For hydrates: % water = mass of water in formula ÷ molar mass of hydrate × 100.</li>
+<li><b>Solute</b> = what gets dissolved; <b>solvent</b> = what does the dissolving. Solutions and alloys are homogeneous; your teacher crossed out colloids and suspensions as <i>not</i> homogeneous.</li>
+<li><b>Separations:</b> filtration (particle size), distillation (boiling point), chromatography, crystallization (solidifying out of a mixture), decanting/centrifuge (density), magnetism, sublimation.</li>
+<li><b>Lab:</b> % composition of a mixture = mass of component ÷ total mass × 100. % recovered = mass recovered ÷ starting mass × 100.</li></ul></div><div id="c3t">
+<h3>Chapter 3 from class: discovering the atom</h3>
+<ul>
+<li><b>Democritus</b>: first to say matter isn't infinitely divisible; atoms are solid and indestructible. <b>Aristotle</b> disagreed (earth, air, fire, water).</li>
+<li><b>Dalton (1808)</b>: (1) matter is made of atoms; (2) atoms are indivisible and indestructible; (3) atoms of an element are identical; (4) atoms of different elements differ; (5) atoms combine in whole-number ratios; (6) reactions separate, combine or rearrange atoms. <b>Wrong parts:</b> atoms ARE divisible (p, n, e), and atoms of the same element can differ in mass (isotopes).</li></ul>
+<table class="stack"><thead><tr><th>Scientist</th><th>Experiment</th><th>Finding</th></tr></thead><tbody>
+<tr><td>Crookes</td><td>Cathode ray tube</td><td>Cathode rays are streams of negative particles</td></tr>
+<tr><td>Thomson</td><td>Cathode rays bent by magnets and charged plates</td><td>Mass-to-charge ratio of the electron; plum pudding model</td></tr>
+<tr><td>Millikan</td><td>Oil drop</td><td>Charge of the electron = 1.602×10⁻¹⁹ C, giving its mass (1/1840 of hydrogen)</td></tr>
+<tr><td>Rutherford</td><td>Gold foil (alpha particles)</td><td>Mostly empty space; about 1/8000 bounced back, so there's a tiny, dense, positive nucleus</td></tr>
+<tr><td>Rutherford (1919)</td><td>¹⁴₇N + ⁴₂He → ¹⁷₈O + ¹₁p</td><td>The proton</td></tr>
+<tr><td>Chadwick (1932)</td><td>⁴₂α + ⁹₄Be → ¹²₆C + ¹₀n</td><td>The neutron</td></tr>
+<tr><td>Moseley</td><td>X-rays of elements</td><td>Each element has a unique number of protons (atomic number)</td></tr></tbody></table>
+<ul>
+<li><b>1 amu</b> = 1/12 the mass of a carbon-12 atom. Average atomic mass is closest to the most abundant isotope (N = 14.007, so N-14 is most common).</li>
+<li>Your teacher's worked examples: Cl = 34.969(0.7578) + 36.966(0.2422) = <b>35.45 amu</b>; B = 10.013(0.198) + 11.009(0.802) = <b>10.81 amu</b>.</li>
+<li><b>Alpha</b> is emitted by large atoms (more than 83 protons). <b>Beta</b>: a neutron turns into a proton. <b>Gamma</b> comes out after alpha or beta. Between charged plates, alpha bends toward −, beta toward +, and gamma goes straight.</li>
+<li>Your teacher's worked answer: ²⁴⁴₉₆Cm → ²³⁶₉₂U + 2 ⁴₂α + 3γ (uranium-236).</li></ul>
+<p class="muted">The half-life and penetration notes above are extra and weren't in your class notebook.</p>
+<h3>Chapter 4 from class: electrons and light</h3>
+<ul>
+<li><b>Given on the test:</b> c = λν · E = hν · E = hc/λ · c = 2.998×10⁸ m/s · h = 6.626×10⁻³⁴ J·s. Hz = s⁻¹. Convert nm → m by ×10⁻⁹ and MHz → Hz by ×10⁶.</li>
+<li>Your teacher's examples: a microwave at 2.45×10⁹ Hz → λ = 0.122 m; a 487 nm photon → E = 4.08×10⁻¹⁹ J; a 5.05×10⁻¹⁹ J photon → λ = 394 nm (violet).</li>
+<li><b>Planck</b>: energy comes in small packets (quanta). <b>Photoelectric effect</b>: light must be above a threshold frequency to knock electrons off a metal, no matter how bright, so light also acts as a particle (photon).</li>
+<li><b>Bohr</b>: electrons in fixed orbits; ground state = lowest energy, excited state = higher. Hydrogen's lines: <b>Lyman</b> (UV, falls to n = 1), <b>Balmer</b> (visible, falls to n = 2), <b>Paschen</b> (infrared, falls to n = 3).</li>
+<li><b>Emission</b>: an electron drops to a lower level and gives off a photon. <b>Absorption</b>: it takes in a photon and jumps up. A <b>continuous spectrum</b> has every color (rainbow); a <b>line spectrum</b> has only certain lines, unique to each element.</li>
+<li><b>de Broglie</b>: electrons act as both particles and waves (λ = h/mv). <b>Heisenberg</b>: you can't know both position and velocity at once. <b>Schrödinger</b>: wave equation → atomic orbitals (3-D region where an electron is likely to be).</li></ul>
+<table class="stack"><thead><tr><th>Quantum number</th><th>Tells you</th><th>Values</th><th>Your teacher's analogy</th></tr></thead><tbody>
+<tr><td>n</td><td>Energy level</td><td>1–7</td><td>Town</td></tr>
+<tr><td>l</td><td>Sublevel (shape)</td><td>s sphere, p dumbbell, d cloverleaf, f</td><td>Subdevelopment</td></tr>
+<tr><td>m</td><td>Orbital (orientation)</td><td>s 1, p 3, d 5, f 7</td><td>Homes</td></tr>
+<tr><td>spin</td><td>Up or down</td><td>+½, −½ (2 per orbital)</td><td>People</td></tr></tbody></table>
+<ul>
+<li>Level n has n sublevels, n² orbitals and 2n² electrons: the 3rd level has 9 orbitals; the 4th holds 32 electrons.</li>
+<li><b>Spot the broken rule:</b> 3s³ breaks Pauli (only 2 per orbital); skipping 3d (4s² 4d¹⁰) breaks Aufbau; pairing p electrons before each box has one breaks Hund. [Ra] can't be used in shorthand, because only noble gases go in brackets.</li>
+<li><b>How your teacher writes chromium and silver:</b> Cr = [Ar] 4s² 3d⁴ and Ag = [Kr] 5s² 4d⁹, following the normal filling order. (In real life these are exceptions, 4s¹3d⁵ and 5s¹4d¹⁰. Use your teacher's form on the test, or ask her.)</li></ul></div><div id="c5t">
+<h3>From class</h3>
+<ul>
+<li><b>Mendeleev</b> ordered elements by atomic <b>mass</b> and left gaps. He predicted gallium (eka-aluminum), scandium (eka-boron) and germanium (eka-silicon), and all three were found by 1886. <b>Moseley (1911)</b> ordered by atomic <b>number</b>.</li>
+<li><b>Periodic law</b>: properties repeat as a function of atomic number. <b>Group</b> = column (same valence electrons, similar properties). <b>Period</b> = row.</li>
+<li>Your teacher also numbers <b>main groups 1–8</b> (group 13 = main group 3 … group 17 = main group 7, group 18 = main group 8). <b>Main group number = number of valence electrons.</b></li>
+<li><b>Alkali metals</b> (group 1): soft and silvery, very reactive. <b>Alkaline earth</b> (group 2): less reactive. <b>Halogens</b> (17): most reactive nonmetals, form salts. <b>Noble gases</b> (18): least reactive, found uncombined.</li>
+<li>On your teacher's IB table, the metalloids are boxed: B, Si, Ge, As, Sb, Te, Po, At. Metals lose e⁻, nonmetals gain e⁻, and metalloids can do either.</li>
+<li><b>Atomic radius</b> = half the distance between the nuclei of two identical bonded atoms. <b>Electronegativity</b> (your teacher's words) = "the attraction for a pair of e⁻ in a chemical bond." F is highest at 3.98; Cs/Fr are lowest.</li>
+<li><b>Reactivity</b> (on the review list): metals get more reactive down and to the left; nonmetals get more reactive up and to the right (F is the most reactive nonmetal).</li></ul>
+<h3>Your teacher's trends worksheet answers</h3>
+<ul>
+<li>Down a group, radius increases (more energy levels). Across a period, radius decreases (more p⁺ in the nucleus).</li>
+<li>Larger atom: Al &gt; B, S &gt; O, Br &gt; Cl, Na &gt; Al, O &gt; F, Ca &gt; Mg. Smallest to largest: O, C, Sn, Sr.</li>
+<li>Higher electronegativity: Ga &gt; Ca, O &gt; Li, Cl &gt; S, Br &gt; As, Sr &gt; Ba, O &gt; S.</li>
+<li>A nonmetal's ion is <b>bigger</b> than its atom. Of Li, Be, Mg and Na: Na has the lowest electronegativity and is largest; Be is least metallic. Of P, S, Cl and F: F has the highest electronegativity; P³⁻ is the largest ion. Of Au, Zn, S and Si: S has the highest electronegativity; Au is the most metallic and largest.</li></ul></div><div id="c7t">
+<h3>Chapter 6 from class: ions and ionic compounds</h3>
+<ul>
+<li><b>Fixed-charge metals your teacher wants memorized (no Roman numeral):</b> groups 1 and 2, plus <b>Al³⁺, Zn²⁺, Cd²⁺, Ag⁺</b>. Every other transition metal gets a Roman numeral, even ones like scandium(III).</li>
+<li><b>Nonmetal ions end in -ide:</b> N³⁻ nitride, P³⁻ phosphide, As³⁻ arsenide, O²⁻ oxide, S²⁻ sulfide, Se²⁻ selenide, F⁻ fluoride, Cl⁻ chloride, Br⁻ bromide, I⁻ iodide.</li>
+<li><b>Criss-cross, then reduce:</b> chromium(VI) phosphate: Cr⁶⁺ + PO₄³⁻ → Cr₃(PO₄)₆ → <b>Cr(PO₄)₂</b>. Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃. Cd²⁺ + N³⁻ → Cd₃N₂.</li>
+<li><b>Finding the Roman numeral:</b> Fe₂S₃ has 3 S²⁻ = 6−, so 2 Fe = 6+ and each Fe is 3+ → iron(III) sulfide. Sn₃(PO₄)₄ → tin(IV) phosphate.</li>
+<li><b>Oxyanions:</b> the common one is -ate; one less O is -ite; per-…-ate has one more O; hypo-…-ite has one fewer than -ite. ClO₄⁻ perchlorate, ClO₃⁻ chlorate, ClO₂⁻ chlorite, ClO⁻ hypochlorite.</li>
+<li><b>Ionic compounds:</b> held by the ionic bond (attraction between opposite ions). Metal + oxygen = <b>oxides</b>; most others are <b>salts</b>. They form a <b>crystal lattice</b>, written as a <b>formula unit</b> (lowest ratio). They have high melting points, are brittle, and conduct only when melted or dissolved (<b>electrolytes</b>).</li>
+<li><b>Forming an ionic compound is always exothermic.</b> <b>Lattice energy</b> = energy to separate 1 mol of an ionic compound's ions. Smaller ions and bigger charges give higher lattice energy and a higher melting point (MgO is highest).</li>
+<li><b>Metallic bond</b> = attraction of metal cations for a <b>sea of delocalized electrons</b>. This explains conductivity, malleability, ductility and luster. Transition metals are harder because their d electrons are delocalized too.</li>
+<li><b>Alloys:</b> <b>substitutional</b> = similar-size atoms swapped in (sterling silver: Cu in Ag); <b>interstitial</b> = small atoms fill the holes (carbon steel: C in Fe). Brass = Cu + Zn; bronze = Cu + Sn (+Zn).</li>
+<li><b>Element symbols on your teacher's list:</b> Al, Ba, Ca, Cl, Cu (copper), F, Fe (iron), K (potassium), Mg, Na (sodium), O, Pb (lead), Sn (tin), Zn.</li></ul>
+<h3>Your teacher's 26 polyatomic ions</h3>
+<table class="stack"><thead><tr><th>Ion</th><th>Name</th><th>Ion</th><th>Name</th></tr></thead><tbody>
+<tr><td>CO₃²⁻</td><td>carbonate</td><td>HCO₃⁻</td><td>bicarbonate</td></tr>
+<tr><td>C₂O₄²⁻</td><td>oxalate</td><td>CH₃COO⁻ / C₂H₃O₂⁻</td><td>ethanoate / acetate (same ion)</td></tr>
+<tr><td>CN⁻</td><td>cyanide</td><td>SCN⁻</td><td>thiocyanate</td></tr>
+<tr><td>SO₄²⁻</td><td>sulfate</td><td>SO₃²⁻</td><td>sulfite</td></tr>
+<tr><td>HSO₄⁻</td><td>bisulfate</td><td>HSO₃⁻</td><td>bisulfite</td></tr>
+<tr><td>PO₄³⁻</td><td>phosphate</td><td>PO₃³⁻</td><td>phosphite</td></tr>
+<tr><td>BO₃³⁻</td><td>borate</td><td>NH₄⁺</td><td>ammonium (the only + one)</td></tr>
+<tr><td>NO₃⁻</td><td>nitrate</td><td>NO₂⁻</td><td>nitrite</td></tr>
+<tr><td>CrO₄²⁻</td><td>chromate</td><td>Cr₂O₇²⁻</td><td>dichromate</td></tr>
+<tr><td>MnO₄⁻</td><td>permanganate</td><td>OH⁻</td><td>hydroxide</td></tr>
+<tr><td>ClO₄⁻</td><td>perchlorate</td><td>ClO₃⁻</td><td>chlorate</td></tr>
+<tr><td>ClO₂⁻</td><td>chlorite</td><td>ClO⁻</td><td>hypochlorite</td></tr>
+<tr><td>IO₃⁻</td><td>iodate</td><td></td><td></td></tr></tbody></table>
+<h3>Chapter 7 from class: covalent bonding</h3>
+<ul>
+<li><b>Covalent bond</b> = shared valence electrons; atoms bonded covalently form a <b>molecule</b>. There are bonding pairs and lone pairs. The 7 diatomic elements are H₂, N₂, O₂, F₂, Cl₂, Br₂ and I₂.</li>
+<li>Single = σ; double = σ + π; triple = σ + 2π. Bond lengths: F₂ (single) 1.43×10⁻¹⁰ m, 159 kJ/mol; O₂ (double) 1.21×10⁻¹⁰ m, 498 kJ/mol; N₂ (triple) 1.10×10⁻¹⁰ m, 945 kJ/mol. As your teacher puts it, "short are strong bonds."</li>
+<li><b>Naming molecules:</b> mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octa 8, nona 9, deca 10. No mono on the first element; the second element ends in -ide (CO = carbon monoxide, N₂O = dinitrogen monoxide). Use common names for H₂O (water), NH₃ (ammonia) and CH₄ (methane). Don't criss-cross; the prefixes give the subscripts.</li>
+<li><b>Acids:</b> -ate → -ic acid (HNO₃ nitric, HClO₃ chloric); -ite → -ous acid (HNO₂ nitrous, HClO₂ chlorous); no oxygen → hydro-…-ic (HCl hydrochloric, HI hydroiodic). Add enough H⁺ to cancel the ion's charge: H₂CO₃ carbonic, HC₂H₃O₂ acetic, H₃BO₃ boric.</li></ul>
+<h3>Your teacher's 7-step Lewis structure method</h3>
+<ol>
+<li>Count all valence e⁻. Add 1 per − charge (SO₃ = 24; SO₃²⁻ = 26).</li>
+<li>Pick the central atom: the one that can make the <b>most bonds</b>. If there's a tie, pick the <b>least electronegative</b> one.</li>
+<li>Arrange the other atoms around it.</li>
+<li>Give each atom a bonding pair and subtract those electrons from the total.</li>
+<li>Spread the remaining e⁻ to give everything an octet. Exceptions: <b>H = 2</b>, <b>B = 6</b>.</li>
+<li>Too few electrons? Make double or triple bonds. Leftovers? Expand the central atom's octet.</li>
+<li>For an ion, add brackets and the charge: [SO₃]²⁻.</li></ol>
+<ul>
+<li><b>Resonance</b>: more than one valid Lewis structure (NO₃⁻ has three).</li>
+<li><b>Octet exceptions in class:</b> expanded octet (S, P, Xe; PCl₅ has 10 e⁻ on P) and suboctet (BH₃, with 6 e⁻ on B).</li>
+<li><b>Coordinate covalent bond</b>: one atom donates both shared electrons (BH₃ + :NH₃ → H₃B–NH₃).</li></ul></div><div id="c7bt">
+<h3>From class: geometry vs shape</h3>
+<ul>
+<li>Your teacher's worksheet separates <b>geometry</b> (count atoms + lone pairs around the center) from <b>shape</b> (count only atoms). Water: 4 domains → tetrahedral geometry, bent shape, about 104.5°.</li>
+<li>Electron domains: 2 → linear (180°) · 3 → trigonal planar (120°) · 4 → tetrahedral (109.5°) · 5 → trigonal bipyramidal (90° and 120°; lone pairs go in the equatorial spots) · 6 → octahedral (90°).</li>
+<li>Lone pairs take up <b>more space</b> than bonding pairs, so they squeeze bond angles smaller.</li>
+<li>Wedge-dash drawings: a plain line is in the plane, a solid wedge comes toward you, and a dashed wedge goes away from you.</li></ul></div><div id="c1x">
 <h3>Classifying matter</h3>
 <table class="stack"><thead><tr><th>Type</th><th>What it is</th><th>Examples</th></tr></thead><tbody>
 <tr><td>Element</td><td>Pure substance, one kind of atom; can't be broken down chemically</td><td>Fe, O₂, He</td></tr>
@@ -166,7 +311,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{bor
 <li><b>Aufbau principle</b> fill the lowest energy orbitals first. <b>Pauli exclusion</b> max 2 electrons per orbital, opposite spins (↑↓). <b>Hund's rule</b> in p or d orbitals, put one electron in each box before pairing.</li>
 <li>Orbitals per sublevel: s = 1, p = 3, d = 5, f = 7. Max electrons in energy level n = <span class="f">2n²</span> (level 2 holds 8, level 3 holds 18).</li>
 <li>Orbital diagram for N: 1s ↑↓ · 2s ↑↓ · 2p ↑ ↑ ↑ (Hund's rule: three singles, not a pair).</li>
-<li><b>Exceptions</b> Cr = [Ar]4s¹3d⁵ and Cu = [Ar]4s¹3d¹⁰ (half-full or full d is extra stable).</li></ul></div><div id="c5x">
+<li><b>Exceptions (extra):</b> in real life Cr = [Ar]4s¹3d⁵ and Cu = [Ar]4s¹3d¹⁰. Your teacher writes the regular-order form (Cr = [Ar]4s²3d⁴), so use hers on the test.</li></ul></div><div id="c5x">
 <h3>How the table is built</h3>
 <ul>
 <li><b>Mendeleev</b> arranged elements by atomic <i>mass</i> and left gaps for undiscovered elements, predicting their properties. <b>Moseley</b> rearranged by atomic <i>number</i>, which is how it's done today. <b>Periodic law</b>: properties repeat in a pattern when ordered by atomic number.</li>
@@ -199,14 +344,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{bor
 <ul>
 <li><b>Covalent (molecular) compounds</b> lower melting/boiling points, often gases or liquids, don't conduct electricity.</li>
 <li><b>Diatomic elements</b> H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂. Memory: <b>HOFBrINCl</b> ("hoff-brinkle") or "7 up": start at 7, make a 7 shape on the table, plus H.</li></ul>
-<h3>Drawing Lewis structures, step by step</h3>
-<ol>
-<li>Count total valence electrons. Add 1 for each − charge; subtract 1 for each + charge.</li>
-<li>Pick the central atom: the least electronegative one (usually the one there's only one of). Hydrogen is never central.</li>
-<li>Connect each outer atom with a single bond (2 electrons each).</li>
-<li>Fill octets on the outer atoms with lone pairs.</li>
-<li>Put any leftover electrons on the central atom.</li>
-<li>If the center still has fewer than 8, move lone pairs from outer atoms in to make double or triple bonds.</li></ol>
+<p class="muted">See your teacher’s 7-step Lewis method at the top of this unit.</p>
 <ul>
 <li><b>Resonance</b> when more than one correct Lewis structure can be drawn (O₃, NO₃⁻, CO₃²⁻); the real molecule is an average of them.</li>
 <li><b>Coordinate covalent bond</b> both shared electrons come from the same atom (as in NH₄⁺).</li></ul></div><div id="c7bx">
@@ -307,12 +445,7 @@ table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{bor
 <li><b>Transition metals</b> Roman numeral = charge: copper(II) nitrate Cu(NO₃)₂, iron(III) nitrite Fe(NO₂)₃, manganese(III) chloride MnCl₃, CuO copper(II) oxide. SnO₂ → Sn⁴⁺.</li>
 <li><b>Covalent prefixes</b> mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6. CS₂ carbon disulfide, P₄O₅ tetraphosphorus pentoxide, PCl₃ phosphorus trichloride, SiCl₄ silicon tetrachloride. No "mono" on the first element.</li>
 <li><b>Acids</b> -ate → -ic acid (H₂SO₄ sulfuric, H₃PO₄ phosphoric); -ite → -ous acid (H₂SO₃ sulfurous); no oxygen → hydro-…-ic (H₂S hydrosulfuric).</li></ul>
-<table class="stack"><thead><tr><th>Polyatomic ion</th><th>Formula</th><th>Polyatomic ion</th><th>Formula</th></tr></thead><tbody>
-<tr><td>Ammonium</td><td>NH₄⁺</td><td>Hydroxide</td><td>OH⁻</td></tr>
-<tr><td>Nitrate / nitrite</td><td>NO₃⁻ / NO₂⁻</td><td>Cyanide</td><td>CN⁻</td></tr>
-<tr><td>Sulfate / sulfite</td><td>SO₄²⁻ / SO₃²⁻</td><td>Chlorate</td><td>ClO₃⁻</td></tr>
-<tr><td>Phosphate / phosphite</td><td>PO₄³⁻ / PO₃³⁻</td><td>Carbonate</td><td>CO₃²⁻</td></tr>
-<tr><td>Bicarbonate</td><td>HCO₃⁻</td><td></td><td></td></tr></tbody></table>
+<p class="muted">All 26 polyatomic ions from your teacher’s list are in the table at the top of this unit.</p>
 <h3>Lewis structures</h3>
 <ul>
 <li>Every single bond = 1 sigma. Double = 1 sigma + 1 pi. Triple = 1 sigma + 2 pi. HCN (H–C≡N): 2 sigma, 2 pi. SO₂: 2 pi. CO₂ (O=C=O): 2 pi. CO (C≡O): 2 pi. SF₆: 6 sigma, 0 pi.</li>
@@ -596,7 +729,54 @@ const MC=[
 ['r','Which is insoluble in water?',['NaCl','KNO₃','AgCl','NH₄Cl'],2,'Ag⁺ is an exception to the chloride rule'],
 ['r','Net ionic equation for AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)?',['Na⁺ + NO₃⁻ → NaNO₃','Ag⁺ + Cl⁻ → AgCl(s)','AgNO₃ → Ag⁺ + NO₃⁻','No reaction'],1,'Drop the spectators Na⁺ and NO₃⁻'],
 ['r','An instant cold pack gets cold when activated. The process is…',['Exothermic','Endothermic'],1,'It absorbs heat from your hand'],
-['r','The symbol (aq) means…',['Solid','Liquid','Gas','Dissolved in water'],3,'Aqueous']
+['r','The symbol (aq) means…',['Solid','Liquid','Gas','Dissolved in water'],3,'Aqueous'],
+['m','A scientific law…',['explains why something happens','describes what happens','can never be tested','is a guess'],1,'Law = what; theory = why'],
+['m','Researchers look for a vaccine to prevent a disease. This is…',['pure research','applied research'],1,'It solves a specific problem'],
+['m','Which is NOT one of the 7 SI base units?',['kelvin','mole','liter','candela'],2,'The liter is a derived unit of volume'],
+['m','Round 2.5250 to three sig figs (your class rule for 5s).',['2.53','2.52','2.525','2.5'],1,'5 followed by zeros → round to the even digit'],
+['m','Estimating a value beyond your recorded data on a graph is…',['interpolation','extrapolation','slope','precision'],1,'Inter = between; extra = beyond'],
+['m','Which is the dependent variable?',['The one you change on purpose','The one you measure in response','Always time','The slope'],1,'Plotted on the y-axis'],
+['m','Which branch studies carbon-containing chemicals?',['Inorganic','Analytical','Organic','Physical'],2,''],
+['m','10.00 g HgO is heated and makes 9.26 g Hg. How much oxygen formed?',['0.74 g','19.26 g','9.26 g','1.74 g'],0,'Mass of reactants = mass of products'],
+['m','Which is NOT one of your class’s 5 signs of a chemical reaction?',['Color change','Effervescence','Changing state from solid to liquid','Temperature change'],2,'State changes are physical'],
+['m','Lightning and auroras are which state of matter?',['Solid','Liquid','Gas','Plasma'],3,'Ionized gas'],
+['m','Water (H₂O) and hydrogen peroxide (H₂O₂) show which law?',['Conservation of mass','Definite proportions','Multiple proportions','Periodic law'],2,'O combines in a 1 : 2 ratio'],
+['m','12.4 g of hydrogen in a 78.0 g compound. % hydrogen?',['15.9%','6.29%','12.4%','84.1%'],0,'12.4 ÷ 78.0 × 100'],
+['m','In salt water, the water is the…',['solute','solvent','precipitate','alloy'],1,'Solvent does the dissolving'],
+['a','Whose experiment found the charge of the electron?',['Thomson','Millikan','Rutherford','Chadwick'],1,'Oil drop: 1.602×10⁻¹⁹ C'],
+['a','Who discovered the neutron (1932)?',['Chadwick','Dalton','Moseley','Bohr'],0,''],
+['a','Which part of Dalton’s theory is wrong?',['Atoms combine in whole-number ratios','Atoms are rearranged in reactions','Atoms are indivisible','Matter is made of atoms'],2,'Atoms contain p, n and e'],
+['a','1 amu is defined as…',['the mass of a proton','1/12 the mass of a carbon-12 atom','the mass of hydrogen','1 gram'],1,''],
+['a','¹⁷₈O has how many neutrons?',['8','9','17','25'],1,'17 − 8'],
+['a','In beta decay, inside the nucleus…',['a proton becomes a neutron','a neutron becomes a proton','2 protons leave','nothing changes'],1,'So the atomic number goes up by 1'],
+['e','Using c = λν, the wavelength of a 2.45×10⁹ Hz microwave is…',['0.122 m','8.17 m','7.35×10¹⁷ m','1.22 m'],0,'2.998×10⁸ ÷ 2.45×10⁹'],
+['e','Which formula is NOT given on your test sheet?',['c = λν','E = hν','E = hc/λ','PV = nRT'],3,'That’s a gas law, not Chapter 4'],
+['e','Hydrogen’s visible lines (electrons falling to n = 2) are the…',['Lyman series','Balmer series','Paschen series'],1,'Lyman = UV, Paschen = infrared'],
+['e','"Electrons act like both particles and waves" was proposed by…',['Heisenberg','de Broglie','Schrödinger','Planck'],1,'λ = h/mv'],
+['e','How many orbitals are in the 3rd energy level?',['3','6','9','18'],2,'n² = 9'],
+['e','In your teacher’s analogy, the energy level (n) is the…',['town','subdevelopment','home','people'],0,'Sublevel = subdevelopment, orbital = home, electrons = people'],
+['e','1s² 2s² 2p⁶ 3s³ breaks which rule?',['Aufbau','Pauli exclusion','Hund’s rule'],1,'An s orbital holds only 2'],
+['e','Your teacher writes chromium as…',['[Ar] 4s² 3d⁴','[Ar] 4s¹ 3d⁵','[Ar] 3d⁶','[Kr] 4s² 3d⁴'],0,'Regular filling order (real-life exception is 4s¹3d⁵)'],
+['p','Mendeleev arranged his table by…',['atomic number','atomic mass','valence electrons','alphabetical order'],1,'Moseley used atomic number'],
+['p','In your teacher’s "main group" numbering, the halogens are main group…',['1','5','7','17'],2,'Main group # = valence electrons'],
+['p','Order from smallest to largest atomic radius: C, O, Sn, Sr',['O, C, Sn, Sr','Sr, Sn, C, O','C, O, Sr, Sn','O, C, Sr, Sn'],0,'Your teacher’s worksheet answer'],
+['p','Which atom is least metallic: Li, Be, Mg or Na?',['Li','Be','Mg','Na'],1,'Top-right of the group = least metallic'],
+['p','Which is the largest ion: P³⁻, S²⁻, Cl⁻ or F⁻?',['P³⁻','S²⁻','Cl⁻','F⁻'],0,'Gained the most electrons'],
+['b','Which metal does NOT need a Roman numeral in your teacher’s class?',['Iron','Copper','Zinc','Tin'],2,'Fixed charges: Al³⁺, Zn²⁺, Cd²⁺, Ag⁺'],
+['b','Chromium(VI) phosphate is…',['Cr₃(PO₄)₆','Cr(PO₄)₂','CrPO₄','Cr₆(PO₄)₃'],1,'Criss-cross, then reduce'],
+['b','Fe₂S₃ is…',['iron(II) sulfide','iron(III) sulfide','iron sulfate','iron(VI) sulfide'],1,'3 S²⁻ = 6−, so each Fe is 3+'],
+['b','ClO⁻ is…',['chlorate','chlorite','perchlorate','hypochlorite'],3,'Two fewer O than chlorate'],
+['b','Cr₂O₇²⁻ is…',['chromate','dichromate','permanganate','oxalate'],1,''],
+['b','C₂O₄²⁻ is…',['carbonate','acetate','oxalate','borate'],2,''],
+['b','The energy to separate 1 mol of an ionic compound’s ions is…',['ionization energy','lattice energy','electronegativity','bond length'],1,''],
+['b','Which has the highest melting point?',['NaCl','NaBr','MgO','KBr'],2,'2+/2− charges → highest lattice energy'],
+['b','Carbon steel (C atoms in the holes of an Fe crystal) is a…',['substitutional alloy','interstitial alloy','compound','pure element'],1,''],
+['b','Metals conduct electricity because of…',['a crystal lattice of ions','a sea of delocalized electrons','shared lone pairs','hydrogen bonds'],1,''],
+['b','In your teacher’s Lewis method, the central atom is the one that…',['is the most electronegative','can make the most bonds','is hydrogen','has the most electrons'],1,'Ties go to the least electronegative'],
+['b','How many valence electrons are in SO₃²⁻?',['24','26','22','18'],1,'6 + 3(6) + 2'],
+['b','N₂O is named…',['nitrogen oxide','dinitrogen monoxide','dinitrogen oxide','nitrous dioxide'],1,'Prefix on both; no mono only on the first element'],
+['s','Water has 4 electron domains. Its geometry and shape are…',['tetrahedral geometry, bent shape','bent geometry, tetrahedral shape','linear, linear','trigonal planar, bent'],0,'Geometry counts lone pairs; shape doesn’t'],
+['s','6 electron domains around a central atom give…',['tetrahedral','trigonal bipyramidal','octahedral','linear'],2,'All angles 90°']
 ];
 const SA=[
 ['m','25 g of ethanol, density 0.8225 g/mL. Volume?','V = m ÷ D = 25 ÷ 0.8225 = <b>30.4 mL</b> (30. mL with 2 sig figs)'],
@@ -673,30 +853,32 @@ const SA=[
 ['r','Cu(NO₃)₂(aq) + LiCl(aq) → CuCl₂(s) + LiNO₃(aq). Spectator ions?','<b>Li⁺ and NO₃⁻</b> (they stay dissolved on both sides; Cu²⁺ and Cl⁻ form the solid the question gives)'],
 ['r','List the 5 reaction types with generic equations.','Synthesis A + B → AB; decomposition AB → A + B; single replacement A + BC → AC + B; double replacement AB + CD → AD + CB; combustion CₓHᵧ + O₂ → CO₂ + H₂O']
 ];
-const FC=[['Density','D = m ÷ V'],['Percent error','|measured − accepted| ÷ accepted × 100'],['°C to K','K = °C + 273'],['Law of conservation of mass','Mass of reactants = mass of products'],['Law of multiple proportions','Elements combine in small whole-number ratios (CO, CO₂)'],['Distillation','Separates by boiling point'],['Filtration','Separates by particle size'],['Chromatography','Separates by solubility / attraction'],['Isotope','Same protons, different neutrons'],['Neutrons','Mass number − atomic number'],['Alpha particle','⁴₂He; largest; mass −4, atomic # −2'],['Beta particle','⁰₋₁e (electron); atomic # +1'],['Gamma ray','High-energy light; no mass, no charge'],['Rutherford gold foil','Atom mostly empty space; small dense positive nucleus'],['Orbital','Region where an electron is likely found (2 e⁻ max)'],['Heisenberg uncertainty principle','Can’t know exact position and momentum at once'],['Valence electrons','Electrons in the outermost energy level'],['Wavelength','Distance between equal points (crest to crest)'],['Atomic radius trend','Decreases across, increases down'],['Ionization energy','Energy to remove an electron; increases across, decreases down'],['Electronegativity','Ability to attract electrons in a bond; increases across, decreases down'],['Period 5 transition metals','Fill the 4d (4th level)'],['Ionic bond','Metal + nonmetal; electrons transferred'],['Covalent bond','Nonmetal + nonmetal; electrons shared'],['Metallic bond','Sea of delocalized electrons'],['Polar covalent','Unequal sharing of electrons'],['Sigma vs pi','Every bond has 1 sigma; double adds 1 pi, triple adds 2'],['Expanded octet','More than 8 e⁻ on central atom (SF₆)'],['Incomplete octet','Fewer than 8 e⁻ (BF₃)'],['Bond length vs strength','Shorter = stronger'],['VSEPR','Predicts molecular shape'],['Linear / sp','2 groups, 180° (CO₂)'],['Trigonal planar / sp²','3 groups, 120° (BF₃)'],['Tetrahedral / sp³','4 groups, 109.5° (CH₄)'],['Trigonal pyramidal','3 bonds + 1 lone pair (NH₃)'],['Bent','2 bonds + lone pair(s) (H₂O, SO₂)'],['-ate acid','-ic acid (sulfate → sulfuric)'],['-ite acid','-ous acid (sulfite → sulfurous)'],['No-oxygen acid','hydro-…-ic (H₂S hydrosulfuric)'],['Synthesis','A + B → AB'],['Decomposition','AB → A + B'],['Single replacement','A + BC → AC + B'],['Double replacement','AB + CD → AD + CB'],['Combustion','CₓHᵧ + O₂ → CO₂ + H₂O'],['Precipitate','Solid formed in a reaction (s)'],['Spectator ions','Ions unchanged in solution on both sides'],['Exothermic','Releases heat'],['Endothermic','Absorbs heat'],["Element","Pure substance; one type of atom"],["Compound","Two or more elements chemically bonded in a fixed ratio"],["Homogeneous mixture","Same throughout (solution): salt water, air"],["Heterogeneous mixture","Visibly different parts: sand + water"],["Physical vs chemical change","Physical: same substance. Chemical: new substance forms"],["Accuracy vs precision","Accuracy: close to true value. Precision: close to each other"],["Thomson","Discovered the electron; plum pudding model"],["Bohr model","Electrons in fixed energy levels"],["Cation / anion","Cation: lost e⁻ (+). Anion: gained e⁻ (−)"],["Half-life","Time for half a radioactive sample to decay"],["c = λν","Speed of light = wavelength × frequency"],["E = hν","Higher frequency = more energy"],["Aufbau principle","Fill lowest energy orbitals first"],["Pauli exclusion principle","Max 2 e⁻ per orbital, opposite spins"],["Hund's rule","One e⁻ in each orbital before pairing"],["Halogens","Group 17"],["Alkali metals","Group 1"],["Noble gases","Group 18; full octet, unreactive"],["Ionic radius","Cations smaller than atom; anions larger"],["Shielding","Inner electrons block nuclear pull on outer electrons"],["Octet rule","Atoms gain, lose or share e⁻ to get 8 valence electrons"],["Diatomic elements","H₂ N₂ O₂ F₂ Cl₂ Br₂ I₂ (HOFBrINCl)"],["Resonance","More than one valid Lewis structure (NO₃⁻, O₃)"],["Polar covalent ΔEN","About 0.4 to 1.7"],["Hydrogen bonding","H bonded to N, O or F; strongest intermolecular force"],["London dispersion","Weakest force; in all molecules"],["Like dissolves like","Polar dissolves polar; nonpolar dissolves nonpolar"],["Activity series","A metal replaces any metal below it"],["Net ionic equation","Equation with spectator ions removed"],["Double replacement happens if…","A precipitate, gas or water forms"]];
+const FC=[['Density','D = m ÷ V'],['Percent error','|measured − accepted| ÷ accepted × 100'],['°C to K','K = °C + 273'],['Law of conservation of mass','Mass of reactants = mass of products'],['Law of multiple proportions','Elements combine in small whole-number ratios (CO, CO₂)'],['Distillation','Separates by boiling point'],['Filtration','Separates by particle size'],['Chromatography','Separates by solubility / attraction'],['Isotope','Same protons, different neutrons'],['Neutrons','Mass number − atomic number'],['Alpha particle','⁴₂He; largest; mass −4, atomic # −2'],['Beta particle','⁰₋₁e (electron); atomic # +1'],['Gamma ray','High-energy light; no mass, no charge'],['Rutherford gold foil','Atom mostly empty space; small dense positive nucleus'],['Orbital','Region where an electron is likely found (2 e⁻ max)'],['Heisenberg uncertainty principle','Can’t know exact position and momentum at once'],['Valence electrons','Electrons in the outermost energy level'],['Wavelength','Distance between equal points (crest to crest)'],['Atomic radius trend','Decreases across, increases down'],['Ionization energy','Energy to remove an electron; increases across, decreases down'],['Electronegativity','Ability to attract electrons in a bond; increases across, decreases down'],['Period 5 transition metals','Fill the 4d (4th level)'],['Ionic bond','Metal + nonmetal; electrons transferred'],['Covalent bond','Nonmetal + nonmetal; electrons shared'],['Metallic bond','Sea of delocalized electrons'],['Polar covalent','Unequal sharing of electrons'],['Sigma vs pi','Every bond has 1 sigma; double adds 1 pi, triple adds 2'],['Expanded octet','More than 8 e⁻ on central atom (SF₆)'],['Incomplete octet','Fewer than 8 e⁻ (BF₃)'],['Bond length vs strength','Shorter = stronger'],['VSEPR','Predicts molecular shape'],['Linear / sp','2 groups, 180° (CO₂)'],['Trigonal planar / sp²','3 groups, 120° (BF₃)'],['Tetrahedral / sp³','4 groups, 109.5° (CH₄)'],['Trigonal pyramidal','3 bonds + 1 lone pair (NH₃)'],['Bent','2 bonds + lone pair(s) (H₂O, SO₂)'],['-ate acid','-ic acid (sulfate → sulfuric)'],['-ite acid','-ous acid (sulfite → sulfurous)'],['No-oxygen acid','hydro-…-ic (H₂S hydrosulfuric)'],['Synthesis','A + B → AB'],['Decomposition','AB → A + B'],['Single replacement','A + BC → AC + B'],['Double replacement','AB + CD → AD + CB'],['Combustion','CₓHᵧ + O₂ → CO₂ + H₂O'],['Precipitate','Solid formed in a reaction (s)'],['Spectator ions','Ions unchanged in solution on both sides'],['Exothermic','Releases heat'],['Endothermic','Absorbs heat'],["Element","Pure substance; one type of atom"],["Compound","Two or more elements chemically bonded in a fixed ratio"],["Homogeneous mixture","Same throughout (solution): salt water, air"],["Heterogeneous mixture","Visibly different parts: sand + water"],["Physical vs chemical change","Physical: same substance. Chemical: new substance forms"],["Accuracy vs precision","Accuracy: close to true value. Precision: close to each other"],["Thomson","Discovered the electron; plum pudding model"],["Bohr model","Electrons in fixed energy levels"],["Cation / anion","Cation: lost e⁻ (+). Anion: gained e⁻ (−)"],["Half-life","Time for half a radioactive sample to decay"],["c = λν","Speed of light = wavelength × frequency"],["E = hν","Higher frequency = more energy"],["Aufbau principle","Fill lowest energy orbitals first"],["Pauli exclusion principle","Max 2 e⁻ per orbital, opposite spins"],["Hund's rule","One e⁻ in each orbital before pairing"],["Halogens","Group 17"],["Alkali metals","Group 1"],["Noble gases","Group 18; full octet, unreactive"],["Ionic radius","Cations smaller than atom; anions larger"],["Shielding","Inner electrons block nuclear pull on outer electrons"],["Octet rule","Atoms gain, lose or share e⁻ to get 8 valence electrons"],["Diatomic elements","H₂ N₂ O₂ F₂ Cl₂ Br₂ I₂ (HOFBrINCl)"],["Resonance","More than one valid Lewis structure (NO₃⁻, O₃)"],["Polar covalent ΔEN","About 0.4 to 1.7"],["Hydrogen bonding","H bonded to N, O or F; strongest intermolecular force"],["London dispersion","Weakest force; in all molecules"],["Like dissolves like","Polar dissolves polar; nonpolar dissolves nonpolar"],["Activity series","A metal replaces any metal below it"],["Net ionic equation","Equation with spectator ions removed"],["Double replacement happens if…","A precipitate, gas or water forms"],["Scientific law vs theory","Law = what happens · theory = why it happens"],["Pure vs applied research","Knowledge for its own sake · solving a specific problem"],["7 SI base units","s, m, kg, K, mol, A, cd"],["Interpolation vs extrapolation","Between data points · beyond data points"],["Plasma","Ionized gas (lightning, auroras)"],["5 signs of a chemical reaction","Color change, temperature change, light/electricity, fire, gas bubbles"],["Law of definite proportions","Same compound = same % by mass every time"],["Solute vs solvent","Dissolved substance · the dissolver"],["Millikan","Oil drop: charge of the electron"],["Chadwick","Discovered the neutron (1932)"],["1 amu","1/12 the mass of a C-12 atom"],["Formulas given on the test","c = λν · E = hν · E = hc/λ"],["Balmer series","Visible lines; electrons fall to n = 2"],["de Broglie","Electrons act as particles AND waves"],["Quantum numbers (teacher analogy)","n town · l subdevelopment · m home · spin people"],["Mendeleev vs Moseley","Atomic mass · atomic number"],["Main group number","= number of valence electrons"],["Fixed-charge metals","Groups 1–2, Al³⁺, Zn²⁺, Cd²⁺, Ag⁺"],["Lattice energy","Energy to separate 1 mol of ions; ↑ with small ions, big charges"],["Electrolyte","Ionic compound whose solution conducts"],["Formula unit","Lowest ratio of ions in an ionic compound"],["Substitutional vs interstitial alloy","Similar-size atoms swapped · small atoms fill holes"],["Oxalate","C₂O₄²⁻"],["Thiocyanate","SCN⁻"],["Permanganate","MnO₄⁻"],["Dichromate","Cr₂O₇²⁻"],["Hypochlorite","ClO⁻"],["Coordinate covalent bond","One atom donates both shared electrons"],["Geometry vs shape","Geometry counts lone pairs · shape counts only atoms"]];
 
 
 const UN=[
 {id:'c1',k:['m'],s:'Me',n:'Measurement & matter',ch:'Ch 1–2',c:'--m',t:['<b>King Henry Died By Drinking Chocolate Milk</b>: kilo, hecto, deka, base, deci, centi, milli. Each step is ×10.','Density triangle: m on top, D × V on the bottom. Cover what you want.','Percent error: (you − real) ÷ real. Always divide by the real one.']},
 {id:'c3',k:['a','e'],s:'At',n:'Atoms, nuclear & electrons',ch:'Ch 3–4',c:'--a',t:['<b>MAN</b>: Mass − Atomic number = Neutrons.','<b>A</b>lpha = A big chunk (He). <b>B</b>eta = Baby electron. <b>G</b>amma = Ghost, no mass.','Fill order: draw the diagonal arrows: 1s / 2s 2p / 3s 3p 3d / 4s 4p 4d… and follow each arrow.']},
-{id:'c5',k:['p'],s:'Pt',n:'Periodic table & trends',ch:'Ch 5–6',c:'--p',t:['Radius grows toward the <b>bottom-left</b> (Cs is huge).','Ionization energy and electronegativity grow toward the <b>top-right</b>. F has the highest electronegativity; noble gases (He, Ne) have the highest ionization energy.','d-block is one level behind: period 5 fills 4d.']},
-{id:'c7',k:['b'],s:'Bd',n:'Bonding & naming',ch:'Ch 7',c:'--b',t:['"I <b>ate</b> something <b>ic</b>ky, but Spr<b>ite</b> is delici<b>ous</b>": -ate → -ic acid, -ite → -ous acid.','Criss-cross the charges: Al³⁺ + CN⁻ → Al(CN)₃.','Count pi bonds: one per double bond, two per triple.']},
+{id:'c5',k:['p'],s:'Pt',n:'Periodic table & trends',ch:'Ch 5',c:'--p',t:['Radius grows toward the <b>bottom-left</b> (Cs is huge).','Ionization energy and electronegativity grow toward the <b>top-right</b>. F has the highest electronegativity; noble gases (He, Ne) have the highest ionization energy.','d-block is one level behind: period 5 fills 4d.']},
+{id:'c7',k:['b'],s:'Bd',n:'Ionic & covalent bonding, naming',ch:'Ch 6–7',c:'--b',t:['"I <b>ate</b> something <b>ic</b>ky, but Spr<b>ite</b> is delici<b>ous</b>": -ate → -ic acid, -ite → -ous acid.','Criss-cross the charges: Al³⁺ + CN⁻ → Al(CN)₃.','Count pi bonds: one per double bond, two per triple.']},
 {id:'c7b',k:['s'],s:'Sh',n:'Shapes & polarity',ch:'Ch 7',c:'--s',t:['Lone pairs on the center <b>bend</b> the shape and usually make it polar.','Groups on the center → hybridization: 2 = sp, 3 = sp², 4 = sp³.','Symmetric with identical outer atoms = nonpolar (CO₂, CCl₄, BF₃).']},
 {id:'c8',k:['r'],s:'Rx',n:'Chemical reactions',ch:'Ch 8',c:'--r',t:['Combustion always makes <b>CO₂ + H₂O</b>.','Balance in order: C, then H, then O last. Fraction? Double everything.','Spectators: the ions that are (aq) on both sides.']}];
 const KNOW={"c1": ["Density, % error, % by mass calculations", "Unit conversions and K ↔ °C", "Sig figs and scientific notation", "Element vs compound vs mixture", "Physical vs chemical properties and changes", "Separation techniques and the property each uses", "Conservation of mass, multiple proportions"], "c3": ["Protons, neutrons, electrons (atoms and ions)", "Isotopes and average atomic mass", "Atomic models: Dalton → Thomson → Rutherford → Bohr → quantum", "Alpha, beta, gamma decay and nuclear equations", "Light: wavelength, frequency, energy", "Electron configurations, orbital diagrams, Aufbau/Pauli/Hund", "Valence electrons and dot structures"], "c5": ["Groups, periods, blocks and group names", "Metals, nonmetals, metalloids", "Trends: radius, ionization energy, electronegativity (and why)", "Ionic radius and metallic character", "Ion charges by group"], "c7": ["Ionic vs covalent vs metallic bonds", "Naming and formulas: ionic, Roman numerals, polyatomic, covalent prefixes, acids", "Lewis structures, octet exceptions, resonance", "Sigma and pi bonds", "Bond polarity from electronegativity difference", "Molar (formula) mass"], "c7b": ["VSEPR shapes and bond angles", "Hybridization (sp, sp², sp³)", "Polar vs nonpolar molecules", "Intermolecular forces and boiling point"], "c8": ["Five reaction types and identifying them", "Balancing equations", "Predicting products (activity series)", "Precipitates, solubility rules, spectator ions, net ionic equations", "Exothermic vs endothermic"]};
 const VID={"c1": [["Unit Conversion & Significant Figures", "Crash Course Chemistry #2", "https://www.youtube.com/watch?v=hQpQ0hxVNTg"], ["Significant Figures Made Easy!", "Tyler DeWitt", "https://www.youtube.com/watch?v=5UjwJ9PIUvE"], ["Density: A Story of Archimedes and the Gold Crown", "Tyler DeWitt", "https://www.youtube.com/watch?v=KMNwXUCXLdk"]], "c3": [["The Nucleus", "Crash Course Chemistry #1", "https://www.youtube.com/watch?v=FSyAehMdpyI"], ["Elements and Atoms", "Khan Academy", "https://www.youtube.com/watch?v=IFKnq9QM6_A"], ["Alpha Decay", "Tyler DeWitt", "https://www.youtube.com/watch?v=CwExbnOzc4o"], ["The Electron (configurations, orbitals)", "Crash Course Chemistry #5", "https://www.youtube.com/watch?v=rcKilE9CdaA"]], "c5": [["The Periodic Table", "Crash Course Chemistry #4", "https://www.youtube.com/watch?v=0RRVV4Diomg"], ["Introduction to the Periodic Table", "Mr. Isaacs (IsaacsTEACH)", "https://www.youtube.com/watch?v=TIxiDESxc0I"], ["Ions and the Octet Rule", "Mr. Isaacs (IsaacsTEACH)", "https://www.youtube.com/watch?v=Kf-PviIlYYs"]], "c7": [["Ionic Bonding Introduction", "Tyler DeWitt", "https://www.youtube.com/watch?v=Qf07-8Jhhpc"], ["Types of Chemical Bonds", "Crash Course Chemistry #22", "https://www.youtube.com/watch?v=QXT4OVM4vXI"], ["Bonding Models and Lewis Structures", "Crash Course Chemistry #24", "https://www.youtube.com/watch?v=a8LF7JEb0IA"], ["How to Draw Lewis Structures: Five Easy Steps", "Wayne Breslyn", "https://www.youtube.com/watch?v=1ZlnzyHahvo"]], "c7b": [["Orbitals and hybridization", "Crash Course Chemistry #25", "https://www.youtube.com/watch?v=cPDptc0wUYI"], ["Polar & Non-Polar Molecules", "Crash Course Chemistry #23", "https://www.youtube.com/watch?v=PVL24HAesnc"]], "c8": [["Balancing Chemical Equations", "Khan Academy", "https://www.youtube.com/watch?v=RnGu3xO2h74"], ["Tips and Tricks for Balancing Equations", "Mr. Isaacs (IsaacsTEACH)", "https://www.youtube.com/watch?v=7GityTHbeKw"], ["Precipitation Reactions", "Crash Course Chemistry #9", "https://www.youtube.com/watch?v=IIu16dy3ThI"]]};
+const TEST={"c1": [["Ch 1 test", "Define: law, theory, interpolation, extrapolation, independent variable, dependent variable, precision, accuracy. Know: all SI base units; kilo, milli, centi; sig fig rules; branches of chemistry. Do: identify base units, count and round sig figs, simple dimensional analysis, calculate with correct sig figs, % error."], ["Ch 2 test", "Define: chemical/physical property and change, pure substance, mixture, element, compound, homogeneous, heterogeneous, laws of conservation of mass, definite proportions and multiple proportions. Know: examples of mixtures/pure substances and homo/heterogeneous (including from pictures), states of matter (particles and motion), which physical property each separation uses. Lab: % composition of a mixture and % recovered."]], "c3": [["Ch 3 test", "Define: neutron, proton, atom, isotope, nuclear reaction, average atomic mass, atomic number, mass number. Know: Dalton’s theory and the parts that are wrong, cathode rays are electrons, results of the cathode-ray and gold-foil experiments, properties of the nucleus, 1 amu = 1/12 of C-12, symbols for alpha (⁴₂He) and beta (⁰₋₁e). Do: count p⁺, n⁰, e⁻ (¹⁷₈O → 8 p, 9 n, 8 e), complete nuclear reactions, calculate average atomic mass."], ["Ch 4 test", "Know: continuous vs line spectrum, how frequency and wavelength change energy, speed of light, emission vs absorption, the 3 rules (Aufbau, Pauli, Hund), orbitals per sublevel, orbitals and electrons per energy level, s and p shapes, Heisenberg, Schrödinger, de Broglie. Do: c = λν calculations, full electron configurations, identify an element from its configuration. Given on the test: c = λν, E = hν, E = hc/λ, c = 2.998×10⁸ m/s, h = 6.626×10⁻³⁴ J·s. Ion configurations were skipped in class."]], "c5": [["Ch 5 test", "Define: periodic law, atomic radius, electronegativity, group, period. Know: all trends (radius, electronegativity, ionization energy, ionic radius, reactivity); alkali, alkaline earth, halogens, noble gases; metals lose e⁻, nonmetals gain e⁻; Mendeleev ordered by mass, Moseley by atomic number. Do: find an element from its group/period or electron arrangement; identify an element from its properties (the trends worksheet)."]], "c7": [["Ch 6 test", "Define: crystal lattice, lattice energy, cation, anion, conductivity, malleability, ductility, luster, ionic bond, electrolyte, alloy, delocalized, electron sea, monatomic ion, polyatomic ion, oxyanion, formula unit. Know: ionic formulas are formula units and form crystal lattices; higher lattice energy → higher melting point; metal properties come from the electron sea; ionic compounds conduct as solutions. Do: name compounds."], ["Ch 7 (so far)", "Covalent bonds, sigma and pi, bond length vs strength, naming molecules (prefixes) and acids, your teacher’s 7-step Lewis structure method, resonance, octet exceptions, coordinate covalent bonds, VSEPR. The Chapter 7 review page is still being read."]], "c7b": [["Ch 7 shapes", "Your teacher’s worksheet separates electron GEOMETRY (counts atoms + lone pairs) from molecular SHAPE (counts atoms only), and includes 5 and 6 electron domains."]], "c8": [["Ch 8 test", "Your teacher’s Chapter 8 pages are still being read. Until then, this unit uses the midterm review sheets."]]};
 const KEYC={m:'--m',a:'--a',e:'--a',p:'--p',b:'--b',s:'--s',r:'--r'};
-const FCT='mmmmmmmmaaaaaaeeeeppppbbbbbbbbssssssbbbrrrrrrrrrmmmmmmaaaaeeeeepppppbbbbsssrrr';
+const FCT='mmmmmmmmaaaaaaeeeeppppbbbbbbbbssssssbbbrrrrrrrrrmmmmmmaaaaeeeeepppppbbbbsssrrrmmmmmmmmaaaeeeeppbbbbbbbbbbbs';
 const CHEAT=[
 ['--m','Measurement',['D = m ÷ V · m = D × V · V = m ÷ D','% error = |measured − accepted| ÷ accepted × 100','K = °C + 273','kilo 1000 · centi 0.01 · milli 0.001','Sci. notation: multiply numbers, add exponents','Sig figs: leading zeros don’t count; × ÷ keep the fewest','% by mass = part ÷ whole × 100']],
 ['--m','Matter',['Element · compound = pure substances','Homogeneous (solution) vs heterogeneous mixture','Physical change: same substance · chemical: new substance','Signs of chemical change: gas, color, precipitate, heat/light, odor','Accuracy = near true value · precision = near each other','Add/subtract → fewest decimals']],
 ['--m','Separating mixtures',['Filtration → particle size','Distillation → boiling point','Chromatography → solubility','Evaporation → leaves the solid','Conservation of mass; multiple proportions']],
 ['--a','Atoms & nuclear',['Protons = atomic # · Neutrons = mass − atomic #','Isotope: same protons, different neutrons','Avg mass = Σ(decimal % × mass)','Alpha ⁴₂He: mass −4, # −2 (largest)','Beta ⁰₋₁e: # +1','Gamma: no mass, no charge (smallest)','Gold foil: mostly empty space + dense + nucleus']],
 ['--a','Electrons',['1s 2s 2p 3s 3p 4s 3d 4p 5s 4d','s=2, p=6, d=10','Valence = outer s + p electrons','Orbital: where an e⁻ is likely (2 max)','Heisenberg: can’t know position + momentum','Wavelength = crest to crest']],
-['--a','Light & orbitals',['c = λν · E = hν','Short λ = high ν = high energy','Aufbau · Pauli (2 per orbital) · Hund (singles first)','s 1 orbital · p 3 · d 5 · f 7','Exceptions: Cr 4s¹3d⁵ · Cu 4s¹3d¹⁰','Models: Dalton → Thomson → Rutherford → Bohr → quantum']],
+['--a','Light & orbitals',['c = λν · E = hν','Short λ = high ν = high energy','Aufbau · Pauli (2 per orbital) · Hund (singles first)','s 1 orbital · p 3 · d 5 · f 7','Teacher writes Cr [Ar]4s²3d⁴, Ag [Kr]5s²4d⁹','Given: c = 2.998×10⁸ m/s · h = 6.626×10⁻³⁴ J·s · E = hc/λ','Level n: n² orbitals, 2n² e⁻','Models: Dalton → Thomson → Rutherford → Bohr → quantum']],
 ['--p','Periodic trends',['Radius: ↓ across, ↑ down','Ionization energy: ↑ across, ↓ down','Electronegativity: ↑ across, ↓ down','Ions: G1 +1, G2 +2, G13 +3, G15 −3, G16 −2, G17 −1, G18 none','Period 5 transition metals → 4d','Cations smaller · anions larger than atoms','Metallic character ↑ down and left']],
 ['--b','Bonding & naming',['Ionic: metal + nonmetal (transfer)','Covalent: nonmetal + nonmetal (share)','Metallic: sea of electrons','Roman numeral = metal charge','mono di tri tetra penta hexa','-ate → -ic · -ite → -ous · no O → hydro-ic','Shorter bond = stronger (N≡N strongest)']],
-['--b','Polyatomic ions',['NH₄⁺ ammonium · OH⁻ hydroxide','NO₃⁻ nitrate · NO₂⁻ nitrite · CN⁻ cyanide','SO₄²⁻ sulfate · SO₃²⁻ sulfite','PO₄³⁻ phosphate · CO₃²⁻ carbonate','ClO₃⁻ chlorate · HCO₃⁻ bicarbonate']],
+['--b','Polyatomic ions (all 26)',['NH₄⁺ ammonium (only +) · OH⁻ hydroxide','CO₃²⁻ carbonate · HCO₃⁻ bicarbonate · C₂O₄²⁻ oxalate','C₂H₃O₂⁻ acetate = CH₃COO⁻ ethanoate','CN⁻ cyanide · SCN⁻ thiocyanate','SO₄²⁻ sulfate · SO₃²⁻ sulfite · HSO₄⁻ bisulfate · HSO₃⁻ bisulfite','PO₄³⁻ phosphate · PO₃³⁻ phosphite · BO₃³⁻ borate','NO₃⁻ nitrate · NO₂⁻ nitrite','CrO₄²⁻ chromate · Cr₂O₇²⁻ dichromate · MnO₄⁻ permanganate','ClO₄⁻ per-chlorate · ClO₃⁻ chlorate · ClO₂⁻ chlorite · ClO⁻ hypo-chlorite','IO₃⁻ iodate']],
+['--b','Naming (your teacher)',['Fixed charges: groups 1–2, Al³⁺ Zn²⁺ Cd²⁺ Ag⁺','All other metals: Roman numeral','Criss-cross, then reduce: Cr(PO₄)₂','Molecules: prefixes, no mono first, -ide second','Water · ammonia · methane use common names']],
 ['--s','Shapes (VSEPR)',['2 groups: linear, sp (CO₂)','3: trigonal planar, sp² (BF₃)','4: tetrahedral, sp³ (CH₄)','3 + 1 lone pair: trigonal pyramidal (NH₃)','2 + lone pairs: bent (H₂O, SO₂)','Sigma: 1 per bond · Pi: 1 per extra bond','Expanded octet SF₆ · incomplete BF₃','Angles: 109.5° CH₄ · 107° NH₃ · 104.5° H₂O','IMFs: dispersion < dipole–dipole < H-bond (N, O, F)']],
 ['--r','Reactions',['Synthesis A + B → AB','Decomposition AB → A + B','Single A + BC → AC + B','Double AB + CD → AD + CB','Combustion → CO₂ + H₂O','Precipitate = the (s) product','Spectators = (aq) both sides','Exo releases heat · endo absorbs','Activity: Li K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au','Always soluble: Na⁺ K⁺ NH₄⁺ NO₃⁻','Net ionic: drop spectators']]];
 
@@ -738,7 +920,7 @@ function drawLearn(){const u=UN[L.i];
  $('#side').innerHTML=UN.map((x,i)=>'<button class="'+(i===L.i?'on':'')+'" data-i="'+i+'"><i style="background:var('+x.c+')">'+x.s+'</i>'+x.n+(P.notes[x.id]?'<span class="ck">✓</span>':'')+'</button>').join('');
  $('#unitsel').value=L.i;
  const src=document.getElementById(u.id);
- const ext=document.getElementById(u.id+'x');$('#note').innerHTML='<div class="know"><b>What you need to know</b><ul>'+KNOW[u.id].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<div class="card" style="border-top:6px solid var('+u.c+')">'+src.innerHTML+(ext?ext.innerHTML:'')+'<div class="trick"><b>Memory tricks</b><ul>'+u.t.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<h3>Watch a teacher explain it</h3><div class="vids">'+vidCards(u.id)+'</div></div>';
+ const ext=document.getElementById(u.id+'x'),tch=document.getElementById(u.id+'t');$('#note').innerHTML='<div class="know"><b>What you need to know</b><ul>'+KNOW[u.id].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<div class="tests"><b>What your teacher\u2019s chapter tests covered</b>'+(TEST[u.id]||[]).map(t=>'<p><span class="tchip">'+t[0]+'</span> '+t[1]+'</p>').join('')+'</div>'+'<div class="card" style="border-top:6px solid var('+u.c+')">'+(tch?'<div class="fromclass">'+tch.innerHTML+'</div>':'')+src.innerHTML+(ext?'<h3 class="xh">More background</h3>'+ext.innerHTML:'')+'<div class="trick"><b>Memory tricks</b><ul>'+u.t.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+'<h3>Watch a teacher explain it</h3><div class="vids">'+vidCards(u.id)+'</div></div>';
  $('#reviewed').checked=!!P.notes[u.id];
  $('#lprev').disabled=L.i===0;$('#lnext').disabled=L.i===UN.length-1;
  $('#lquiz').href='#quiz';$('#lquiz').onclick=()=>{Q.u=u.id;Q.mode='random';Q.size='all';$('#qmode').value='random';$('#qsize').value='all';startQuiz()};
